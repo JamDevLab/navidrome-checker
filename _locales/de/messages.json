@@ -1,0 +1,116 @@
+{
+  "extName": {
+    "message": "Navidrome Checker"
+  },
+  "extDescription": {
+    "message": "Zeigt, ob der Song auf Spotify, YouTube Music & Co. schon in deiner Navidrome-Bibliothek ist. Inoffiziell."
+  },
+  "optionsTitle": {
+    "message": "Navidrome Checker – Einstellungen"
+  },
+  "serverAddress": {
+    "message": "Navidrome-Adresse"
+  },
+  "username": {
+    "message": "Benutzername"
+  },
+  "password": {
+    "message": "Passwort"
+  },
+  "passwordHelp": {
+    "message": "Gespeichert wird nur ein gesalzenes Token aus dem Passwort (Subsonic-Token-Anmeldung), nie das Passwort selbst."
+  },
+  "passwordUnchanged": {
+    "message": "unverändert"
+  },
+  "passwordNeeded": {
+    "message": "Bitte gib dein Passwort ein (nötig für einen neuen Server-Benutzer)."
+  },
+  "showIndicator": {
+    "message": "Status-Knopf auf Musikseiten anzeigen"
+  },
+  "extraSites": {
+    "message": "Weitere Seiten"
+  },
+  "extraSitesHelp": {
+    "message": "Eine pro Zeile, z. B. player.example.com. Klappt bei Playern, die den Song an den Browser melden (Media-Session-API)."
+  },
+  "save": {
+    "message": "Speichern"
+  },
+  "testConnection": {
+    "message": "Verbindung testen"
+  },
+  "invalidAddress": {
+    "message": "Bitte eine http- oder https-Adresse eingeben."
+  },
+  "invalidSite": {
+    "message": "Keine gültige Seite: $1"
+  },
+  "saved": {
+    "message": "Gespeichert."
+  },
+  "savedNoPermission": {
+    "message": "Gespeichert, aber der Zugriff wurde nicht erlaubt. Ohne ihn erreicht die Erweiterung Navidrome oder die weiteren Seiten nicht."
+  },
+  "connectionOk": {
+    "message": "Verbindung klappt."
+  },
+  "stateChecking": {
+    "message": "Prüfe Navidrome …"
+  },
+  "stateFoundDetail": {
+    "message": "In Navidrome: $1 – $2"
+  },
+  "clickToOpen": {
+    "message": "Klick öffnet es"
+  },
+  "stateMissing": {
+    "message": "Nicht in Navidrome"
+  },
+  "clickToWish": {
+    "message": "Klick setzt es auf die Wunschliste"
+  },
+  "stateError": {
+    "message": "Navidrome nicht erreichbar: $1"
+  },
+  "stateSetup": {
+    "message": "Bitte zuerst den Server in den Einstellungen eintragen."
+  },
+  "stateWished": {
+    "message": "Auf die Wunschliste gesetzt"
+  },
+  "alreadyWished": {
+    "message": "Steht schon auf der Wunschliste"
+  },
+  "settings": {
+    "message": "Einstellungen"
+  },
+  "noPlayer": {
+    "message": "Auf dieser Seite läuft nichts, oder die Seite wird nicht unterstützt. Weitere Seiten lassen sich in den Einstellungen eintragen."
+  },
+  "openInNavidrome": {
+    "message": "Album in Navidrome öffnen"
+  },
+  "addToWishlist": {
+    "message": "Auf die Wunschliste"
+  },
+  "wishlist": {
+    "message": "Wunschliste"
+  },
+  "wishlistEmpty": {
+    "message": "Hier landen Songs, die dir in Navidrome fehlen."
+  },
+  "exportCsv": {
+    "message": "Als CSV exportieren"
+  },
+  "remove": {
+    "message": "Entfernen"
+  },
+  "albumPresent": {
+    "message": "Album „$1“ in Navidrome ($2 Titel)"
+  },
+  "albumMissing": {
+    "message": "Album „$1“ nicht in Navidrome"
+  }
+}

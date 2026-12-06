@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="popup">
+    <header>
+        <img src="../icons/icon48.png" alt="">
+        <h1 data-i18n="extName"></h1>
+        <button type="button" id="settings" class="icon-button" data-i18n-label="settings">⚙</button>
+    </header>
+
+    <section id="now" aria-live="polite">
+        <p id="no-player" class="muted" data-i18n="noPlayer" hidden></p>
+        <div id="track" hidden>
+            <div id="notice" class="notice"></div>
+            <div id="track-title"></div>
+            <div id="track-artist" class="muted"></div>
+            <p id="album" class="muted"></p>
+            <button type="button" id="open" data-i18n="openInNavidrome" hidden></button>
+            <button type="button" id="wish" data-i18n="addToWishlist" hidden></button>
+        </div>
+    </section>
+
+    <details id="wishlist">
+        <summary><span data-i18n="wishlist"></span> (<span id="wish-count">0</span>)</summary>
+        <p id="wish-empty" class="muted" data-i18n="wishlistEmpty"></p>
+        <ul id="wish-items"></ul>
+        <button type="button" id="export" class="secondary" data-i18n="exportCsv"></button>
+    </details>
+    <script type="module" src="popup.js"></script>
+</body>
+</html>

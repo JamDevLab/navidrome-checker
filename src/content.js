@@ -1,0 +1,98 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Reads the playing track from the Media Session API (set by most web players) and shows the result.
+// Content scripts cannot import modules, so all matching happens in background.js.
+(() => {
+    // The built-in and the user's extra sites can overlap; run only once per page.
+    if (window.__navidromeChecker) return;
+    window.__navidromeChecker = true;
+
+    const msg = (key, subs) => chrome.i18n.getMessage(key, subs);
+    const ICONS = { checking: "⏳", found: "✅", missing: "❌", error: "⚠️", setup: "⚙️", wished: "📝" };
+
+    let track = null;  // { title, artist, album, page }
+    let result = null; // answer from background.js
+    let showIndicator = true;
+
+    // Shadow DOM keeps the page's CSS away from the button and ours away from the page.
+    const host = document.createElement("div");
+    const root = host.attachShadow({ mode: "closed" });
+    root.innerHTML = `<style>
+        button { position: fixed; bottom: 20px; right: 20px; z-index: 2147483647; width: 40px; height: 40px;
+            display: flex; align-items: center; justify-content: center; padding: 0; font-size: 20px;
+            border: 2px solid #3f7de0; border-radius: 50%; background: #fff; box-shadow: 0 1px 6px rgba(0,0,0,.35); cursor: pointer; }
+        button:focus-visible { outline: 3px solid #3f7de0; outline-offset: 2px; }
+        button.found { border-color: #2e9e5b; } button.missing { border-color: #c62828; }
+    </style><button type="button" hidden></button>`;
+    const button = root.querySelector("button");
+
+    function render(state) {
+        button.className = state;
+        button.textContent = ICONS[state];
+        const label = {
+            checking: msg("stateChecking"),
+            found: result?.song ? msg("stateFoundDetail", [result.song.title, result.song.artist]) + " · " + msg("clickToOpen") : "",
+            missing: msg("stateMissing") + " · " + msg("clickToWish"),
+            error: msg("stateError", [result?.error || ""]),
+            setup: msg("stateSetup"),
+            wished: msg("stateWished"),
+        }[state];
+        button.title = label;
+        button.setAttribute("aria-label", label);
+        button.hidden = !showIndicator || !track;
+    }
+
+    button.addEventListener("click", async () => {
+        if (!result) return;
+        if (result.state === "found" && result.link) window.open(result.link, "_blank", "noopener");
+        else if (result.state === "missing") {
+            await chrome.runtime.sendMessage({ type: "wish", track });
+            render("wished");
+        } else if (result.state === "setup" || result.state === "error") chrome.runtime.sendMessage({ type: "openOptions" });
+    });
+
+    async function check(next) {
+        track = next;
+        result = null;
+        render("checking");
+        const answer = await chrome.runtime.sendMessage({ type: "check", track });
+        if (track !== next) return; // a newer song started meanwhile
+        result = answer;
+        render(answer.state);
+    }
+
+    // The page owns navigator.mediaSession; polling is the only way to notice a new song from the content script.
+    let lastKey = "";
+    function poll() {
+        const meta = navigator.mediaSession?.metadata;
+        const key = meta ? `${meta.title}\n${meta.artist}\n${meta.album}` : "";
+        if (key === lastKey) return;
+        lastKey = key;
+        if (meta?.title) {
+            check({ title: meta.title, artist: meta.artist || "", album: meta.album || "", page: location.href });
+        } else {
+            track = result = null;
+            render("checking");
+            chrome.runtime.sendMessage({ type: "clear" });
+        }
+    }
+
+    // The popup asks the open tab what is playing.
+    chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
+        if (message.type === "status") sendResponse({ track, result });
+        if (message.type === "recheck" && track) check(track);
+    });
+
+    chrome.storage.local.get("showIndicator").then(({ showIndicator: v }) => {
+        showIndicator = v !== false;
+        document.documentElement.append(host);
+        render(result?.state || "checking");
+        poll();
+        setInterval(poll, 2000);
+    });
+    chrome.storage.onChanged.addListener(changes => {
+        if (changes.showIndicator) {
+            showIndicator = changes.showIndicator.newValue !== false;
+            button.hidden = !showIndicator || !track;
+        }
+    });
+})();

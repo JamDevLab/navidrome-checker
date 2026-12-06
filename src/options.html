@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title data-i18n="optionsTitle"></title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="options">
+    <h1 data-i18n="optionsTitle"></h1>
+    <form id="form">
+        <label for="url" data-i18n="serverAddress"></label>
+        <input id="url" type="url" placeholder="https://music.example.org" required>
+        <label for="user" data-i18n="username"></label>
+        <input id="user" autocomplete="username" required>
+        <label for="password" data-i18n="password"></label>
+        <input id="password" type="password" autocomplete="current-password" aria-describedby="password-help">
+        <p class="muted" id="password-help" data-i18n="passwordHelp"></p>
+
+        <label class="inline"><input id="indicator" type="checkbox"> <span data-i18n="showIndicator"></span></label>
+
+        <label for="sites" data-i18n="extraSites"></label>
+        <p class="muted" id="sites-help" data-i18n="extraSitesHelp"></p>
+        <textarea id="sites" rows="5" spellcheck="false" aria-describedby="sites-help" placeholder="player.example.com"></textarea>
+
+        <button type="submit" data-i18n="save"></button>
+        <button type="button" id="test" class="secondary" data-i18n="testConnection"></button>
+    </form>
+    <p id="status" role="status"></p>
+    <script type="module" src="options.js"></script>
+</body>
+</html>
