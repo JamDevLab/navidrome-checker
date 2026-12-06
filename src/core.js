@@ -87,6 +87,15 @@ export function artistMatches(wanted, ...found) {
     return artistNames(wanted).some(name => foundNames.has(name));
 }
 
+// search3 queries, most specific first: common titles ("Intro", "Home") can return hundreds of songs,
+// so the first artist narrows the search; the plain title is the fallback with a bigger result count.
+export function searchQueries(name, artist) {
+    const clean = cleanTitle(name);
+    if (!clean) return [];
+    const first = artistNames(artist)[0];
+    return first ? [`${clean} ${first}`, clean] : [clean];
+}
+
 // Best song from a search3 result for the playing track, or null.
 export function findSong(songs, { title, artist }) {
     const want = normalize(cleanTitle(title));

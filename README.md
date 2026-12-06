@@ -39,7 +39,7 @@ A browser extension for Chrome and Firefox that shows whether the song playing o
 
 1. Install the extension in Firefox or Chrome (see [Installation](#installation)).
 2. Enter your Navidrome address, username and password in the extension's settings (see [Setup](#setup)).
-3. Play a song on one of the supported sites. After a moment the button at the bottom right shows ✅ or ❌.
+3. Play a song on one of the supported sites. After a moment the button at the bottom right shows ✅ or ❌. Tabs that were already open before the installation need a reload once.
 
 ## Installation
 

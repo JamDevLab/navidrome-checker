@@ -39,7 +39,7 @@ Eine Browser-Erweiterung für Chrome und Firefox, die zeigt, ob der Song, der ge
 
 1. Erweiterung in Firefox oder Chrome installieren (siehe [Installation](#installation)).
 2. In den Einstellungen der Erweiterung Navidrome-Adresse, Benutzername und Passwort eintragen (siehe [Einrichtung](#einrichtung)).
-3. Auf einer der unterstützten Seiten einen Song abspielen. Nach einem Moment zeigt der Knopf unten rechts ✅ oder ❌.
+3. Auf einer der unterstützten Seiten einen Song abspielen. Nach einem Moment zeigt der Knopf unten rechts ✅ oder ❌. Tabs, die schon vor der Installation offen waren, einmal neu laden.
 
 ## Installation
 

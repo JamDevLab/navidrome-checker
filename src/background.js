@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Talks to the Subsonic API (the extension origin is not bound by the music site's CORS rules),
 // sets the toolbar badge per tab and registers the content script on the user's extra sites.
-import { apiUrl, subsonicBody, cleanTitle, cleanArtist, findSong, findAlbum, albumLink, parseSites, addWish } from "./core.js";
+import { apiUrl, subsonicBody, searchQueries, cleanArtist, findSong, findAlbum, albumLink, parseSites, addWish } from "./core.js";
 
 const SETTINGS = ["serverUrl", "user", "token", "salt", "customSites"];
 const BADGE = {
@@ -27,12 +27,15 @@ async function check(track) {
     if (cache.has(key)) return cache.get(key);
 
     try {
-        const songs = (await api(settings, "search3", { query: cleanTitle(track.title), songCount: 20, albumCount: 0, artistCount: 0 })).searchResult3?.song;
-        const song = findSong(songs, track);
+        let song = null;
+        for (const query of searchQueries(track.title, track.artist)) {
+            const songs = (await api(settings, "search3", { query, songCount: 100, albumCount: 0, artistCount: 0 })).searchResult3?.song;
+            if ((song = findSong(songs, track))) break;
+        }
         let album = null;
-        if (track.album) {
-            const albums = (await api(settings, "search3", { query: cleanTitle(track.album), songCount: 0, albumCount: 10, artistCount: 0 })).searchResult3?.album;
-            album = findAlbum(albums, track);
+        for (const query of searchQueries(track.album, track.artist)) {
+            const albums = (await api(settings, "search3", { query, songCount: 0, albumCount: 50, artistCount: 0 })).searchResult3?.album;
+            if ((album = findAlbum(albums, track))) break;
         }
         const albumId = song?.albumId || album?.id;
         const result = {

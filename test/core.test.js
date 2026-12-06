@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import {
     md5, makeToken, serverBase, originPattern, apiUrl, albumLink, subsonicBody,
-    cleanTitle, cleanArtist, normalize, artistMatches, findSong, findAlbum, parseSites, addWish, toCsv,
+    cleanTitle, cleanArtist, normalize, searchQueries, artistMatches, findSong, findAlbum, parseSites, addWish, toCsv,
 } from "../src/core.js";
 
 const json = path => JSON.parse(readFileSync(new URL(path, import.meta.url), "utf8"));
@@ -75,6 +75,12 @@ test("artistMatches handles features and lists", () => {
     assert.ok(artistMatches("The Beatles", "Beatles"));
     assert.ok(artistMatches("", "Anyone"));
     assert.ok(!artistMatches("Metallica", "Megadeth"));
+});
+
+test("searchQueries narrows by the first artist, then falls back to the title", () => {
+    assert.deepEqual(searchQueries("Intro (Remastered)", "Daft Punk feat. Someone - Topic"), ["Intro daft punk", "Intro"]);
+    assert.deepEqual(searchQueries("Intro", ""), ["Intro"]);
+    assert.deepEqual(searchQueries("", "Anyone"), []);
 });
 
 test("findSong picks title and artist, not just any search hit", () => {

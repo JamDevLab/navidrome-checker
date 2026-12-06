@@ -79,7 +79,6 @@
     // The popup asks the open tab what is playing.
     chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
         if (message.type === "status") sendResponse({ track, result });
-        if (message.type === "recheck" && track) check(track);
     });
 
     chrome.storage.local.get("showIndicator").then(({ showIndicator: v }) => {
