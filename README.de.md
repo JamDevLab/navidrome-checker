@@ -32,13 +32,15 @@ Eine Browser-Erweiterung für Chrome und Firefox, die zeigt, ob der Song, der ge
 ## Datenschutz
 
 - Keine Werbung, kein Tracking, keine Statistik. Titel, Artist und Album gehen nur an den Navidrome-Server, den du einträgst.
-- Dein Passwort wird nicht gespeichert. Die Einstellungsseite berechnet daraus ein gesalzenes Token (Subsonic-Token-Anmeldung) und speichert nur dieses Token, im lokalen Erweiterungsspeicher des Browsers, ohne Synchronisierung.
+- Empfohlene Anmeldung: ein API-Key aus Navidrome (ab 0.65). Er lässt sich einzeln sperren, ohne dass du dein Passwort änderst.
+- Bei Benutzername und Passwort wird das Passwort selbst nicht gespeichert: Die Einstellungsseite berechnet daraus ein gesalzenes Token (Subsonic-Token-Anmeldung) und speichert nur dieses.
+- Key und Token bleiben im lokalen Erweiterungsspeicher des Browsers und werden nicht synchronisiert.
 - Die Erweiterung bekommt nur Zugriff auf deine Navidrome-Adresse und die weiteren Seiten, die du einträgst, und erst, wenn du es erlaubst.
 
 ## Schnellstart
 
 1. Erweiterung in Firefox oder Chrome installieren (siehe [Installation](#installation)).
-2. In den Einstellungen der Erweiterung Navidrome-Adresse, Benutzername und Passwort eintragen (siehe [Einrichtung](#einrichtung)).
+2. In den Einstellungen der Erweiterung Navidrome-Adresse und einen API-Key (oder Benutzername und Passwort) eintragen (siehe [Einrichtung](#einrichtung)).
 3. Auf einer der unterstützten Seiten einen Song abspielen. Nach einem Moment zeigt der Knopf unten rechts ✅ oder ❌. Tabs, die schon vor der Installation offen waren, einmal neu laden.
 
 ## Installation
@@ -69,16 +71,18 @@ Für ein Update den Inhalt des Ordners durch die neue `.zip` ersetzen und in `ch
 ## Einrichtung
 
 1. Auf das Symbol der Erweiterung klicken, dann auf das Zahnrad (oder in Firefox: `about:addons` → die Erweiterung → *Einstellungen*).
-2. Die Navidrome-Adresse so eintragen, wie sie in der Adresszeile des Browsers steht, z. B. `https://music.example.org`, dazu deinen Navidrome-Benutzernamen und dein Passwort.
-3. *Speichern* klicken. Der Browser fragt, ob die Erweiterung auf diese Adresse zugreifen darf; erlaube es, sonst erreicht die Erweiterung Navidrome nicht.
-4. Mit *Verbindung testen* die Anmeldung prüfen.
+2. Die Navidrome-Adresse so eintragen, wie sie in der Adresszeile des Browsers steht, z. B. `https://music.example.org`.
+3. Anmeldung wählen: Ab Navidrome 0.65 in Navidrome einen API-Key für diese Erweiterung anlegen und einfügen; bei älteren Versionen Benutzername und Passwort eintragen.
+4. *Speichern* klicken. Der Browser fragt, ob die Erweiterung auf diese Adresse zugreifen darf; erlaube es, sonst erreicht die Erweiterung Navidrome nicht.
+5. Mit *Verbindung testen* die Anmeldung prüfen.
 
 | Einstellung | Bedeutung |
 |---|---|
 | Navidrome-Adresse | z. B. `https://music.example.org` oder `http://nas.local:4533` |
-| Benutzername, Passwort | deine Navidrome-Anmeldung; gespeichert wird nur ein daraus berechnetes Token |
+| Anmeldung | API-Key (Navidrome 0.65+) oder Benutzername und Passwort; vom Passwort wird nur ein daraus berechnetes Token gespeichert |
 | Status-Knopf anzeigen | aus = nur das Badge am Symbol in der Werkzeugleiste |
 | Position des Status-Knopfs | unten rechts (Standard), unten links, oben rechts oder oben links, falls er ein Bedienelement des Players verdeckt |
+| Seiten | Haken bei einer eingebauten Seite entfernen, um die Erweiterung dort abzuschalten |
 | Weitere Seiten | eine pro Zeile, z. B. `player.example.com`; beim Speichern fragt der Browser nach dem Zugriff |
 
 Weitere Seiten funktionieren, wenn ihr Player den Song über die [Media-Session-API](https://developer.mozilla.org/de/docs/Web/API/Media_Session_API) an den Browser meldet. Das machen die meisten Web-Player, weil damit die Mediensteuerung des Betriebssystems gefüllt wird.

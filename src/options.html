@@ -10,24 +10,46 @@
     <form id="form">
         <label for="url" data-i18n="serverAddress"></label>
         <input id="url" type="url" placeholder="https://music.example.org" required>
-        <label for="user" data-i18n="username"></label>
-        <input id="user" autocomplete="username" required>
-        <label for="password" data-i18n="password"></label>
-        <input id="password" type="password" autocomplete="current-password" aria-describedby="password-help">
-        <p class="muted" id="password-help" data-i18n="passwordHelp"></p>
 
-        <label class="inline"><input id="indicator" type="checkbox"> <span data-i18n="showIndicator"></span></label>
-        <label for="position" data-i18n="indicatorPosition"></label>
-        <select id="position">
-            <option value="bottom-right" data-i18n="posBottomRight"></option>
-            <option value="bottom-left" data-i18n="posBottomLeft"></option>
-            <option value="top-right" data-i18n="posTopRight"></option>
-            <option value="top-left" data-i18n="posTopLeft"></option>
-        </select>
+        <fieldset>
+            <legend data-i18n="login"></legend>
+            <label class="inline"><input type="radio" name="auth" value="apiKey"> <span data-i18n="loginApiKey"></span></label>
+            <label class="inline"><input type="radio" name="auth" value="password"> <span data-i18n="loginPassword"></span></label>
 
-        <label for="sites" data-i18n="extraSites"></label>
-        <p class="muted" id="sites-help" data-i18n="extraSitesHelp"></p>
-        <textarea id="sites" rows="5" spellcheck="false" aria-describedby="sites-help" placeholder="player.example.com"></textarea>
+            <div id="auth-apiKey">
+                <label for="apikey" data-i18n="apiKey"></label>
+                <input id="apikey" type="password" autocomplete="off" aria-describedby="apikey-help">
+                <p class="muted" id="apikey-help" data-i18n="apiKeyHelp"></p>
+            </div>
+            <div id="auth-password">
+                <label for="user" data-i18n="username"></label>
+                <input id="user" autocomplete="username">
+                <label for="password" data-i18n="password"></label>
+                <input id="password" type="password" autocomplete="current-password" aria-describedby="password-help">
+                <p class="muted" id="password-help" data-i18n="passwordHelp"></p>
+            </div>
+        </fieldset>
+
+        <fieldset>
+            <legend data-i18n="statusButton"></legend>
+            <label class="inline"><input id="indicator" type="checkbox"> <span data-i18n="showIndicator"></span></label>
+            <label for="position" data-i18n="indicatorPosition"></label>
+            <select id="position">
+                <option value="bottom-right" data-i18n="posBottomRight"></option>
+                <option value="bottom-left" data-i18n="posBottomLeft"></option>
+                <option value="top-right" data-i18n="posTopRight"></option>
+                <option value="top-left" data-i18n="posTopLeft"></option>
+            </select>
+        </fieldset>
+
+        <fieldset>
+            <legend data-i18n="sites"></legend>
+            <p class="muted" data-i18n="sitesHelp"></p>
+            <div id="site-list" class="checklist"></div>
+            <label for="sites" data-i18n="extraSites"></label>
+            <p class="muted" id="sites-help" data-i18n="extraSitesHelp"></p>
+            <textarea id="sites" rows="4" spellcheck="false" aria-describedby="sites-help" placeholder="player.example.com"></textarea>
+        </fieldset>
 
         <button type="submit" data-i18n="save"></button>
         <button type="button" id="test" class="secondary" data-i18n="testConnection"></button>

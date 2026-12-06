@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import {
     md5, makeToken, serverBase, originPattern, apiUrl, albumLink, subsonicBody,
-    cleanTitle, cleanArtist, normalize, searchQueries, artistMatches, findSong, findAlbum, parseSites, addWish, toCsv,
+    cleanTitle, cleanArtist, normalize, searchQueries, authParams, patternHost, isDisabled, artistMatches, findSong, findAlbum, parseSites, addWish, toCsv,
 } from "../src/core.js";
 
 const json = path => JSON.parse(readFileSync(new URL(path, import.meta.url), "utf8"));
@@ -32,7 +32,7 @@ test("serverBase trims slashes and rejects other schemes", () => {
 });
 
 test("apiUrl uses token auth and never a password", () => {
-    const url = new URL(apiUrl("https://m.example.org", { user: "me", token: "t0k", salt: "s4lt" }, "search3", { query: "a&b", songCount: 20 }));
+    const url = new URL(apiUrl("https://m.example.org", authParams({ user: "me", token: "t0k", salt: "s4lt" }), "search3", { query: "a&b", songCount: 20 }));
     assert.equal(url.pathname, "/rest/search3");
     assert.equal(url.searchParams.get("query"), "a&b");
     assert.equal(url.searchParams.get("t"), "t0k");
@@ -41,10 +41,36 @@ test("apiUrl uses token auth and never a password", () => {
     assert.equal(albumLink("https://m.example.org", "al 1"), "https://m.example.org/app/#/album/al%201/show");
 });
 
+test("authParams: API key alone, or user with token", () => {
+    assert.deepEqual(authParams({ authMode: "apiKey", apiKey: "nds_k", user: "me", token: "t" }), { apiKey: "nds_k" }); // no "u": error 43
+    assert.equal(authParams({ authMode: "apiKey", apiKey: "" }), null);
+    assert.deepEqual(authParams({ authMode: "password", user: "me", token: "t", salt: "s" }), { u: "me", t: "t", s: "s" });
+    assert.deepEqual(authParams({ user: "me", token: "t", salt: "s" }), { u: "me", t: "t", s: "s" }); // settings from before API keys
+    assert.equal(authParams({ user: "me" }), null);
+    const url = new URL(apiUrl("https://m.example.org", { apiKey: "nds_k" }, "ping"));
+    assert.equal(url.searchParams.get("apiKey"), "nds_k");
+    assert.equal(url.searchParams.has("u"), false);
+});
+
+test("switched-off sites", () => {
+    assert.equal(patternHost("https://*.bandcamp.com/*"), "*.bandcamp.com");
+    assert.equal(patternHost("https://open.spotify.com/*"), "open.spotify.com");
+    const off = ["open.spotify.com", "*.bandcamp.com"];
+    assert.ok(isDisabled("https://open.spotify.com/track/1", off));
+    assert.ok(isDisabled("https://artist.bandcamp.com/album/x", off));
+    assert.ok(isDisabled("https://bandcamp.com/", off));
+    assert.ok(!isDisabled("https://music.youtube.com/", off));
+    assert.ok(!isDisabled("https://notbandcamp.com/", off));
+    assert.ok(!isDisabled("https://evil-open.spotify.com.example/", off));
+    assert.ok(!isDisabled("not a url", off));
+    assert.ok(!isDisabled("https://open.spotify.com/", undefined));
+});
+
 test("subsonicBody unwraps ok responses and throws the server error", () => {
     assert.ok(subsonicBody(json("fixtures/search3.json")).searchResult3);
     assert.throws(() => subsonicBody({ "subsonic-response": { status: "failed", error: { code: 40, message: "Wrong username or password" } } }), /Wrong username/);
     assert.throws(() => subsonicBody({ hello: 1 }), /not a Subsonic/);
+    assert.throws(() => subsonicBody({ "subsonic-response": { status: "failed", error: { code: 44, message: "x" } } }), e => e.code === 44);
 });
 
 test("cleanTitle removes streaming extras", () => {

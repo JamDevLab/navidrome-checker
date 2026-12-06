@@ -37,7 +37,7 @@ const WISHLIST = [
 // Runs in the page before any script: fake chrome.* API.
 const mock = (lang, messages, status) => `(() => {
     const messages = ${JSON.stringify(messages)};
-    const store = { serverUrl: "https://music.example.org", user: "demo", token: "x", showIndicator: true,
+    const store = { serverUrl: "https://music.example.org", authMode: "apiKey", apiKey: "demo-key", disabledSites: ["soundcloud.com"], showIndicator: true,
         customSites: "player.example.com", wishlist: ${JSON.stringify(WISHLIST)} };
     window.chrome = {
         i18n: {
@@ -53,7 +53,7 @@ const mock = (lang, messages, status) => `(() => {
         },
         permissions: { request: async () => true },
         tabs: { query: async () => [{ id: 1 }], sendMessage: async () => (${JSON.stringify(status)}), create: () => {} },
-        runtime: { openOptionsPage: () => {}, sendMessage: async () => ({ ok: true, added: true }) },
+        runtime: { getManifest: () => (${JSON.stringify(JSON.parse(fs.readFileSync(path.join(ROOT, "manifest.json"), "utf8")))}), openOptionsPage: () => {}, sendMessage: async () => ({ ok: true, added: true }) },
     };
 })();`;
 

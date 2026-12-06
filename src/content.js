@@ -7,7 +7,19 @@
     window.__navidromeChecker = true;
 
     const msg = (key, subs) => chrome.i18n.getMessage(key, subs);
-    const ICONS = { checking: "⏳", found: "✅", missing: "❌", error: "⚠️", setup: "⚙️", wished: "📝" };
+
+    // Symbols drawn on a 24x24 grid, each centred on (12,12), so they sit exactly in the middle of the
+    // round button. Emoji would not: their position depends on the page's fonts.
+    const ICONS = {
+        checking: '<circle class="spin" cx="12" cy="12" r="7" stroke-dasharray="30 14"/>',
+        found: '<path d="M6.5 12.5 10.5 16.5 17.5 8.5"/>',
+        missing: '<path d="M7.5 7.5 16.5 16.5M16.5 7.5 7.5 16.5"/>',
+        wished: '<path d="M8 5.5h8v13l-4-3.25-4 3.25z"/>',
+        error: '<path d="M12 5.5v8"/><circle class="dot" cx="12" cy="17.5" r="1.5"/>',
+        setup: '<path d="M9.25 9.25a2.75 2.75 0 1 1 3.9 2.5c-.7.33-1.15.95-1.15 1.7v.3"/><circle class="dot" cx="12" cy="17.5" r="1.5"/>',
+    };
+    // Same colours as the toolbar badge in background.js.
+    const COLORS = { checking: "#757575", found: "#2e9e5b", missing: "#c62828", wished: "#3f7de0", error: "#e08a00", setup: "#757575" };
 
     let track = null;  // { title, artist, album, page }
     let result = null; // answer from background.js
@@ -17,11 +29,18 @@
     const host = document.createElement("div");
     const root = host.attachShadow({ mode: "closed" });
     root.innerHTML = `<style>
-        button { position: fixed; z-index: 2147483647; width: 40px; height: 40px;
-            display: flex; align-items: center; justify-content: center; padding: 0; font-size: 20px;
-            border: 2px solid #3f7de0; border-radius: 50%; background: #fff; box-shadow: 0 1px 6px rgba(0,0,0,.35); cursor: pointer; }
+        button { all: initial; position: fixed; z-index: 2147483647; box-sizing: border-box; width: 40px; height: 40px;
+            display: flex; align-items: center; justify-content: center; padding: 0; margin: 0;
+            border: 2px solid var(--c); border-radius: 50%; background: #fff; color: var(--c);
+            box-shadow: 0 1px 6px rgba(0,0,0,.35); cursor: pointer; }
+        button[hidden] { display: none; }
         button:focus-visible { outline: 3px solid #3f7de0; outline-offset: 2px; }
-        button.found { border-color: #2e9e5b; } button.missing { border-color: #c62828; }
+        svg { display: block; width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.5;
+            stroke-linecap: round; stroke-linejoin: round; }
+        .dot { fill: currentColor; stroke: none; }
+        .spin { transform-origin: 12px 12px; animation: spin 1s linear infinite; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        @media (prefers-reduced-motion: reduce) { .spin { animation: none; } }
     </style><button type="button" hidden></button>`;
     const button = root.querySelector("button");
 
@@ -31,9 +50,15 @@
         Object.assign(button.style, { top: "", bottom: "", left: "", right: "", [vertical]: "20px", [horizontal]: "20px" });
     }
 
+    function updateVisibility() {
+        button.hidden = !showIndicator || !track || result?.state === "off";
+    }
+
     function render(state) {
-        button.className = state;
-        button.textContent = ICONS[state];
+        if (ICONS[state]) {
+            button.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[state]}</svg>`;
+            button.style.setProperty("--c", COLORS[state]);
+        }
         const label = {
             checking: msg("stateChecking"),
             found: result?.song ? msg("stateFoundDetail", [result.song.title, result.song.artist]) + " · " + msg("clickToOpen") : "",
@@ -41,10 +66,10 @@
             error: msg("stateError", [result?.error || ""]),
             setup: msg("stateSetup"),
             wished: msg("stateWished"),
-        }[state];
+        }[state] || "";
         button.title = label;
         button.setAttribute("aria-label", label);
-        button.hidden = !showIndicator || !track;
+        updateVisibility();
     }
 
     button.addEventListener("click", async () => {
@@ -99,7 +124,9 @@
         if (changes.indicatorPosition) place(changes.indicatorPosition.newValue);
         if (changes.showIndicator) {
             showIndicator = changes.showIndicator.newValue !== false;
-            button.hidden = !showIndicator || !track;
+            updateVisibility();
         }
+        // Login or switched-off sites changed: ask again for the current song.
+        if (track && (changes.disabledSites || changes.apiKey || changes.token || changes.authMode || changes.serverUrl)) check(track);
     });
 })();

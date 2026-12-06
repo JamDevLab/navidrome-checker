@@ -19,7 +19,10 @@ try {
     // no content script on this page
 }
 
-if (!status?.track) {
+if (status?.result?.state === "off") {
+    $("no-player").hidden = false;
+    $("no-player").textContent = msg("stateOff");
+} else if (!status?.track) {
     $("no-player").hidden = false;
 } else {
     const { track, result } = status;

@@ -14,6 +14,7 @@ All notable changes are documented here. The format follows [Keep a Changelog](h
 - Link to the album in the Navidrome web interface.
 - Wishlist for missing songs, exportable as CSV.
 - Supported sites: YouTube Music, Spotify, Deezer, Tidal, SoundCloud, Bandcamp, Apple Music, monochrome.tf, plus your own extra sites in the settings.
-- Subsonic token authentication: only a salted token is stored, never the password.
+- Login with an OpenSubsonic API key (Navidrome 0.65 or newer) or with username and password (Subsonic token authentication: only a salted token is stored, never the password).
+- Each built-in site can be switched off in the settings.
 
 [Unreleased]: https://github.com/JamDevLab/navidrome-checker/commits/main

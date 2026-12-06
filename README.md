@@ -32,13 +32,15 @@ A browser extension for Chrome and Firefox that shows whether the song playing o
 ## Privacy
 
 - No ads, no tracking, no analytics. Song title, artist and album go only to the Navidrome server you configure.
-- Your password is not stored. The settings page derives a salted token from it (Subsonic token authentication) and stores only that token, in the browser's local extension storage, not synced.
+- Recommended login: an API key from Navidrome (0.65 or newer). It can be revoked on its own, without changing your password.
+- With username and password, the password itself is not stored: the settings page derives a salted token from it (Subsonic token authentication) and stores only that token.
+- Key and token stay in the browser's local extension storage and are not synced.
 - The extension only gets access to your Navidrome address and the extra sites you enter, and only after you allow it.
 
 ## Quick start
 
 1. Install the extension in Firefox or Chrome (see [Installation](#installation)).
-2. Enter your Navidrome address, username and password in the extension's settings (see [Setup](#setup)).
+2. Enter your Navidrome address and an API key (or username and password) in the extension's settings (see [Setup](#setup)).
 3. Play a song on one of the supported sites. After a moment the button at the bottom right shows ✅ or ❌. Tabs that were already open before the installation need a reload once.
 
 ## Installation
@@ -69,16 +71,18 @@ For an update, replace the folder's contents with the new `.zip` and click the r
 ## Setup
 
 1. Click the extension icon, then the gear (or in Firefox: `about:addons` → the extension → *Settings*).
-2. Enter your Navidrome address as it appears in the browser's address bar, for example `https://music.example.org`, plus your Navidrome username and password.
-3. Click *Save*. The browser asks whether the extension may access this address; allow it, or the extension cannot reach Navidrome.
-4. Click *Test connection* to check the login.
+2. Enter your Navidrome address as it appears in the browser's address bar, for example `https://music.example.org`.
+3. Choose the login: with Navidrome 0.65 or newer, create an API key for this extension in Navidrome and paste it; with older versions, enter your username and password.
+4. Click *Save*. The browser asks whether the extension may access this address; allow it, or the extension cannot reach Navidrome.
+5. Click *Test connection* to check the login.
 
 | Setting | Meaning |
 |---|---|
 | Navidrome address | e.g. `https://music.example.org` or `http://nas.local:4533` |
-| Username, password | your Navidrome login; only a token derived from it is stored |
+| Login | API key (Navidrome 0.65+) or username and password; of the password only a derived token is stored |
 | Show the status button | off = only the badge on the toolbar icon |
 | Position of the status button | bottom right (default), bottom left, top right or top left, in case it covers a control of the player |
+| Sites | untick a built-in site to switch the extension off there |
 | Extra sites | one per line, e.g. `player.example.com`; the browser asks for access when you save |
 
 Extra sites work if their player reports the song to the browser through the [Media Session API](https://developer.mozilla.org/docs/Web/API/Media_Session_API). Most web players do this, because it fills the media controls of the operating system.

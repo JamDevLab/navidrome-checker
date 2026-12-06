@@ -127,5 +127,41 @@
   },
   "albumMissing": {
     "message": "Album „$1“ nicht in Navidrome"
+  },
+  "login": {
+    "message": "Anmeldung"
+  },
+  "loginApiKey": {
+    "message": "API-Key (Navidrome 0.65 oder neuer, empfohlen)"
+  },
+  "loginPassword": {
+    "message": "Benutzername und Passwort"
+  },
+  "apiKey": {
+    "message": "API-Key"
+  },
+  "apiKeyHelp": {
+    "message": "Lege in Navidrome einen API-Key für diese Erweiterung an. Einen eigenen Key kannst du einzeln sperren, ohne dein Passwort zu ändern."
+  },
+  "apiKeyNeeded": {
+    "message": "Bitte den API-Key eingeben."
+  },
+  "apiKeyUnsupported": {
+    "message": "der Server nimmt keine API-Keys an (nötig ist Navidrome 0.65 oder neuer), melde dich stattdessen mit Benutzername und Passwort an"
+  },
+  "apiKeyInvalid": {
+    "message": "ungültiger API-Key"
+  },
+  "statusButton": {
+    "message": "Status-Knopf"
+  },
+  "sites": {
+    "message": "Seiten"
+  },
+  "sitesHelp": {
+    "message": "Haken entfernen, um die Erweiterung auf dieser Seite abzuschalten."
+  },
+  "stateOff": {
+    "message": "Die Erweiterung ist für diese Seite abgeschaltet (Einstellungen)."
   }
 }

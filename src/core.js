@@ -23,8 +23,15 @@ export function makeToken(password, salt) {
     return md5(password + salt);
 }
 
-export function apiUrl(base, { user, token, salt }, endpoint, params = {}) {
-    const query = new URLSearchParams({ u: user, t: token, s: salt, v: API_VERSION, c: CLIENT_NAME, f: "json", ...params });
+// Login parameters from the stored settings, or null if the login is not set up yet.
+// OpenSubsonic API key (Navidrome 0.65+): only apiKey, a "u" next to it is an error 43.
+export function authParams(settings) {
+    if (settings.authMode === "apiKey") return settings.apiKey ? { apiKey: settings.apiKey } : null;
+    return settings.user && settings.token ? { u: settings.user, t: settings.token, s: settings.salt } : null;
+}
+
+export function apiUrl(base, auth, endpoint, params = {}) {
+    const query = new URLSearchParams({ ...auth, v: API_VERSION, c: CLIENT_NAME, f: "json", ...params });
     return `${base}/rest/${endpoint}?${query}`;
 }
 
@@ -37,7 +44,7 @@ export function albumLink(base, albumId) {
 export function subsonicBody(json) {
     const body = json?.["subsonic-response"];
     if (!body) throw new Error("not a Subsonic server");
-    if (body.status !== "ok") throw new Error(body.error?.message || "request failed");
+    if (body.status !== "ok") throw Object.assign(new Error(body.error?.message || "request failed"), { code: body.error?.code });
     return body;
 }
 
@@ -128,6 +135,22 @@ export function parseSites(text) {
         patterns.push(`${m[1]}://${m[2] || ""}${m[3].toLowerCase()}${m[5] && m[5] !== "/" ? m[5] : "/*"}`);
     }
     return [...new Set(patterns)];
+}
+
+// Host part of a match pattern: "https://*.bandcamp.com/*" -> "*.bandcamp.com".
+export function patternHost(pattern) {
+    return pattern.replace(/^[^:]+:\/\//, "").replace(/\/.*$/, "");
+}
+
+// True if the page belongs to one of the switched-off hosts (exact host or "*." for subdomains).
+export function isDisabled(pageUrl, disabledHosts) {
+    let host;
+    try {
+        host = new URL(pageUrl).hostname;
+    } catch {
+        return false;
+    }
+    return (disabledHosts || []).some(h => h === host || (h.startsWith("*.") && (host === h.slice(2) || host.endsWith(h.slice(1)))));
 }
 
 // ---- Wishlist ----

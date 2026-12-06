@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Talks to the Subsonic API (the extension origin is not bound by the music site's CORS rules),
 // sets the toolbar badge per tab and registers the content script on the user's extra sites.
-import { apiUrl, subsonicBody, searchQueries, cleanArtist, findSong, findAlbum, albumLink, parseSites, addWish } from "./core.js";
+import { apiUrl, authParams, isDisabled, subsonicBody, searchQueries, cleanArtist, findSong, findAlbum, albumLink, parseSites, addWish } from "./core.js";
 
-const SETTINGS = ["serverUrl", "user", "token", "salt", "customSites"];
+const SETTINGS = ["serverUrl", "authMode", "apiKey", "user", "token", "salt", "disabledSites"];
 const BADGE = {
     found: ["✓", "#2e9e5b"],
     missing: ["✗", "#c62828"],
@@ -15,15 +15,18 @@ const BADGE = {
 const cache = new Map();
 
 async function api(settings, endpoint, params) {
-    const res = await fetch(apiUrl(settings.serverUrl, settings, endpoint, params));
+    const auth = authParams(settings);
+    if (!settings.serverUrl || !auth) throw new Error("not set up");
+    const res = await fetch(apiUrl(settings.serverUrl, auth, endpoint, params));
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     return subsonicBody(await res.json());
 }
 
 async function check(track) {
     const settings = await chrome.storage.local.get(SETTINGS);
-    if (!settings.serverUrl || !settings.token) return { state: "setup" };
-    const key = JSON.stringify([settings.serverUrl, track.title, track.artist, track.album]);
+    if (isDisabled(track.page, settings.disabledSites)) return { state: "off" };
+    if (!settings.serverUrl || !authParams(settings)) return { state: "setup" };
+    const key = JSON.stringify([settings.serverUrl, settings.authMode, track.title, track.artist, track.album]);
     if (cache.has(key)) return cache.get(key);
 
     try {
@@ -48,8 +51,13 @@ async function check(track) {
         return result;
     } catch (e) {
         // Missing host permission and network errors both end up here as a TypeError from fetch.
-        return { state: "error", error: e.message };
+        return { state: "error", error: errorText(e) };
     }
+}
+
+// OpenSubsonic: 42 = login method not supported (API key on Navidrome < 0.65), 44 = invalid API key.
+function errorText(e) {
+    return { 42: chrome.i18n.getMessage("apiKeyUnsupported"), 44: chrome.i18n.getMessage("apiKeyInvalid") }[e.code] || e.message;
 }
 
 function setBadge(tabId, state) {
@@ -87,7 +95,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     if (message.type === "ping") {
         chrome.storage.local.get(SETTINGS)
             .then(settings => api(settings, "ping"))
-            .then(() => sendResponse({ ok: true }), e => sendResponse({ ok: false, error: e.message }));
+            .then(() => sendResponse({ ok: true }), e => sendResponse({ ok: false, error: errorText(e) }));
         return true;
     }
     return false;
@@ -120,7 +128,7 @@ chrome.runtime.onInstalled.addListener(syncCustomSites);
 chrome.runtime.onStartup.addListener(syncCustomSites);
 chrome.storage.onChanged.addListener(changes => {
     if (changes.customSites) syncCustomSites();
-    if (changes.serverUrl || changes.token) cache.clear();
+    if (changes.serverUrl || changes.token || changes.apiKey || changes.authMode) cache.clear();
 });
 chrome.permissions.onAdded.addListener(syncCustomSites);
 chrome.permissions.onRemoved.addListener(syncCustomSites);
