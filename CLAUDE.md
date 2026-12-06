@@ -1,6 +1,6 @@
 # Navidrome Checker
 
-Browser extension (Chrome and Firefox, Manifest V3) that shows whether the song playing on a music site is already in the user's Navidrome library (Subsonic API). Profile: single-file-web, adapted for a browser extension (JamDevLab playbook, `~/workspace/01-opensource-playbook`), same layout as `../Mealie-Scraper/mealie-recipe-importer`.
+Browser extension (Chrome and Firefox, Manifest V3) that shows whether the song playing on a music site is already in the user's Navidrome library (Subsonic API). Profile: browser-extension (JamDevLab playbook, `~/workspace/01-opensource-playbook/profiles/browser-extension.md`); sister projects `../Mealie-Scraper/mealie-recipe-importer` and `../mealie-bulk-editor`.
 
 ## Commands
 
@@ -38,7 +38,4 @@ No build step for Chrome: the folder itself is the extension; Firefox gets a pat
 
 ## Exceptions to the playbook
 
-- No profile for browser extensions yet; single-file-web is the closest. Tests import `src/core.js` as an ES module.
-- The UI language follows the browser language (`_locales`), there is no switch inside the extension.
-- Release assets are a ZIP and a signed XPI with the version in the name.
-- `tools/chrome.mjs`, `make-icons.mjs` and `make-screenshots.mjs` are project scripts next to the template `make-social.mjs`.
+None beyond the browser-extension profile. Tests live in `test/` (as in the sister projects), not `tests/`.
