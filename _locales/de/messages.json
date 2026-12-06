@@ -175,5 +175,8 @@
   },
   "styleFilled": {
     "message": "Gefüllt in der Statusfarbe"
+  },
+  "sourceCode": {
+    "message": "Quellcode"
   }
 }

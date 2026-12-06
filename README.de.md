@@ -14,14 +14,14 @@
 
 </div>
 
-Eine Browser-Erweiterung für Chrome und Firefox, die zeigt, ob der Song, der gerade auf Spotify, YouTube Music, Deezer oder einer anderen Musikseite läuft, schon in deiner selbst gehosteten [Navidrome](https://www.navidrome.org)-Bibliothek ist. Praktisch, wenn du beim Streamen Musik entdeckst und wissen willst, was in deiner eigenen Sammlung noch fehlt.
+Eine Browser-Erweiterung für Chrome und Firefox, die zeigt, ob der Song, der gerade auf Spotify, YouTube Music, Deezer oder einer anderen Musikseite läuft, schon in deiner selbst gehosteten [Navidrome](https://www.navidrome.org)-Bibliothek ist. Entdeckst du beim Streamen neue Musik, siehst du sofort, welche Songs in deiner eigenen Sammlung noch fehlen.
 
 ![Musikseite mit dem Status-Knopf und dem Popup der Erweiterung: Song in Navidrome gefunden](docs/screenshots/de/overview.png)
 
 ## Funktionen
 
 - Ein kleiner Knopf auf der Musikseite und ein Badge am Symbol in der Werkzeugleiste zeigen das Ergebnis für den laufenden Song: ✓ in Navidrome, ✗ fehlt.
-- Vergleicht Titel **und** Artist, eine Coverversion von jemand anderem zählt also nicht. Groß-/Kleinschreibung, Akzente, „feat.“, „Remastered 2011“, „(Official Video)“ und ähnliche Zusätze werden ignoriert.
+- Vergleicht Titel und Artist, eine Coverversion von jemand anderem zählt also nicht. Groß-/Kleinschreibung, Akzente, „feat.“, „Remastered 2011“, „(Official Video)“ und ähnliche Zusätze werden ignoriert.
 - Album-Check: Das Popup zeigt auch, ob das Album in Navidrome ist und mit wie vielen Titeln.
 - Klick auf ✓ öffnet das Album in der Navidrome-Weboberfläche.
 - Klick auf ✗ setzt den Song auf eine Wunschliste; das Popup zeigt die Liste und exportiert sie als CSV.
@@ -31,8 +31,8 @@ Eine Browser-Erweiterung für Chrome und Firefox, die zeigt, ob der Song, der ge
 
 ## Datenschutz
 
-- Keine Werbung, kein Tracking, keine Statistik. Titel, Artist und Album gehen nur an den Navidrome-Server, den du einträgst.
-- Empfohlene Anmeldung: ein API-Key aus Navidrome (ab 0.65). Er lässt sich einzeln sperren, ohne dass du dein Passwort änderst.
+- Die Erweiterung hat keine Werbung, kein Tracking und keine Statistik. Titel, Artist und Album gehen nur an den Navidrome-Server, den du einträgst.
+- Am besten meldest du dich mit einem API-Key aus Navidrome an (ab 0.65). Du kannst ihn einzeln sperren, ohne dein Passwort zu ändern.
 - Bei Benutzername und Passwort wird das Passwort selbst nicht gespeichert: Die Einstellungsseite berechnet daraus ein gesalzenes Token (Subsonic-Token-Anmeldung) und speichert nur dieses.
 - Key und Token bleiben im lokalen Erweiterungsspeicher des Browsers und werden nicht synchronisiert.
 - Die Erweiterung bekommt nur Zugriff auf deine Navidrome-Adresse und die weiteren Seiten, die du einträgst, und erst, wenn du es erlaubst.
@@ -92,7 +92,7 @@ Weitere Seiten funktionieren, wenn ihr Player den Song über die [Media-Session-
 
 ### Grenzen
 
-- Die Erweiterung vergleicht Namen, sie hört nicht in die Musik hinein. Sehr anders geschriebene Titel werden nicht gefunden; eine Live-Version kann als gefunden gelten, wenn du nur die Studioversion hast.
+- Die Erweiterung vergleicht nur Namen. Einen sehr anders geschriebenen Titel findet sie nicht, und eine Live-Version kann als gefunden gelten, wenn du nur die Studioversion hast.
 - Der Album-Check sucht ein Album mit gleichem Namen und Artist; ob jeder Titel des Streaming-Albums in deiner Kopie ist, sieht er nicht.
 - Die Wunschliste liegt im Erweiterungsspeicher des Browsers. Wird die Erweiterung entfernt, ist sie weg; exportiere sie deshalb ab und zu als CSV.
 
@@ -135,7 +135,7 @@ Issues und Pull Requests sind willkommen, siehe [CONTRIBUTING.md](CONTRIBUTING.m
 
 ## KI-Unterstützung
 
-Dieses Projekt wurde mit Hilfe von KI-Werkzeugen (Claude von Anthropic) entwickelt. Der Maintainer hat die Anforderungen festgelegt, die Designentscheidungen getroffen und die Ergebnisse geprüft und getestet. Der Code ist durch automatische Tests abgedeckt, wurde aber nicht unabhängig geprüft.
+Dieses Projekt wurde mit Hilfe von KI-Werkzeugen (Claude von Anthropic) entwickelt. Der Maintainer hat die Anforderungen festgelegt, die Designentscheidungen getroffen und die Ergebnisse geprüft und getestet. Der Code ist durch automatische Tests abgedeckt (`npm test`), aber nicht unabhängig geprüft. Prüfe ihn selbst oder lass ihn prüfen, bevor du ihn mit deinem Navidrome-API-Key oder Passwort nutzt. Fehler bitte als Issue, Sicherheitslücken privat melden (siehe [SECURITY.md](SECURITY.md)).
 
 ## Lizenz
 

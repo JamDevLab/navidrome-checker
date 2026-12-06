@@ -175,5 +175,8 @@
   },
   "styleFilled": {
     "message": "Filled in the status colour"
+  },
+  "sourceCode": {
+    "message": "Source code"
   }
 }

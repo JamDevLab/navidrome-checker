@@ -39,6 +39,7 @@ summary { cursor: pointer; }
 #wish-items { max-height: 200px; overflow-y: auto; margin: 6px 0; padding: 0; list-style: none; }
 #wish-items li { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 2px 0; }
 a { color: var(--accent); }
+footer { margin-top: 20px; font-size: .85em; }
 @media (prefers-color-scheme: dark) {
     button.secondary { background: #444; color: #eee; }
     .notice.ok { background: #143d26; color: #75e0a0; border-color: #24693f; }

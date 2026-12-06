@@ -14,14 +14,14 @@
 
 </div>
 
-A browser extension for Chrome and Firefox that shows whether the song playing on Spotify, YouTube Music, Deezer and other music sites is already in your self-hosted [Navidrome](https://www.navidrome.org) library. Handy when you discover music while streaming and want to know what is still missing from your own collection.
+A browser extension for Chrome and Firefox that shows whether the song playing on Spotify, YouTube Music, Deezer and other music sites is already in your self-hosted [Navidrome](https://www.navidrome.org) library. If you discover music while streaming, it tells you which songs are still missing from your own collection.
 
 ![Music player page with the status button and the extension popup: song found in Navidrome](docs/screenshots/en/overview.png)
 
 ## Features
 
 - A small button on the music site and a badge on the toolbar icon show the result for the playing song: ✓ in Navidrome, ✗ missing.
-- Matches title **and** artist, so a cover version by another artist does not count. Case, accents, "feat.", "Remastered 2011", "(Official Video)" and similar extras are ignored.
+- Compares both title and artist, so a cover version by another artist does not count. Case, accents, "feat.", "Remastered 2011", "(Official Video)" and similar extras are ignored.
 - Album check: the popup also says whether the album is in Navidrome and with how many tracks.
 - Click on ✓ opens the album in the Navidrome web interface.
 - Click on ✗ puts the song on a wishlist; the popup shows the list and exports it as CSV.
@@ -31,8 +31,8 @@ A browser extension for Chrome and Firefox that shows whether the song playing o
 
 ## Privacy
 
-- No ads, no tracking, no analytics. Song title, artist and album go only to the Navidrome server you configure.
-- Recommended login: an API key from Navidrome (0.65 or newer). It can be revoked on its own, without changing your password.
+- The extension has no ads, tracking or analytics. It sends song title, artist and album only to the Navidrome server you configure.
+- The recommended login is an API key from Navidrome 0.65 or newer. You can revoke it on its own without changing your password.
 - With username and password, the password itself is not stored: the settings page derives a salted token from it (Subsonic token authentication) and stores only that token.
 - Key and token stay in the browser's local extension storage and are not synced.
 - The extension only gets access to your Navidrome address and the extra sites you enter, and only after you allow it.
@@ -92,8 +92,8 @@ Extra sites work if their player reports the song to the browser through the [Me
 
 ### Limits
 
-- The extension compares names, it cannot hear the audio. Very differently written titles are not found; a live version can count as found if you only have the studio version.
-- The album check looks for an album with the same name and artist; it cannot see whether every track of the streaming album is in your copy.
+- The extension compares names only. It misses a title that is written very differently, and a live version can count as found if you only have the studio version.
+- The album check looks for an album with the same name and artist. It does not check whether your copy has every track of the streaming album.
 - The wishlist lives in the browser's extension storage. Removing the extension deletes it, so export it as CSV from time to time.
 
 ## Development
@@ -135,7 +135,7 @@ Issues and pull requests are welcome, see [CONTRIBUTING.md](CONTRIBUTING.md) and
 
 ## AI assistance
 
-This project was developed with the help of AI tools (Claude by Anthropic). The maintainer set the requirements, made the design decisions and reviewed and tested the results. The code is covered by automated tests but has not been independently audited.
+This project was developed with the help of AI tools (Claude by Anthropic). The maintainer set the requirements, made the design decisions and reviewed and tested the results. The code is covered by automated tests (`npm test`) but has not been independently audited. Review it yourself, or have it reviewed, before using it with your Navidrome API key or password. Please report bugs as an issue and security vulnerabilities privately (see [SECURITY.md](SECURITY.md)).
 
 ## License
 
