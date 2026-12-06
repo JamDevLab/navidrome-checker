@@ -25,7 +25,7 @@ No build step for Chrome: the folder itself is the extension; Firefox gets a pat
 ## Must not break
 
 - `browser_specific_settings.gecko.id` (`navidrome-checker@jamdevlab`): Firefox updates and AMO signing depend on it.
-- Storage keys in `chrome.storage.local` (`serverUrl`, `authMode`, `apiKey`, `user`, `token`, `salt`, `disabledSites`, `showIndicator`, `indicatorPosition`, `customSites`, `wishlist`): renaming loses users' settings.
+- Storage keys in `chrome.storage.local` (`serverUrl`, `authMode`, `apiKey`, `user`, `token`, `salt`, `disabledSites`, `showIndicator`, `indicatorPosition`, `indicatorStyle`, `customSites`, `wishlist`): renaming loses users' settings.
 - The password is never stored, only `token` = md5(password + salt) and `salt`; never send `p=`. With `authMode: "apiKey"` send only `apiKey` (OpenSubsonic; a `u` next to it is error 43), see `authParams`. Token stays in `storage.local`, never `storage.sync`.
 - Version must match in `manifest.json` and `package.json` (a test checks it); AMO rejects a version it has already signed.
 - `manifest.json` is the Chrome manifest (`background.service_worker` only; Chrome warns about `background.scripts`). `tools/build-firefox.mjs` (`npm run firefox`) writes the Firefox copy to `.tools/firefox/` with `background.scripts`; CI lints and the release signs that copy.

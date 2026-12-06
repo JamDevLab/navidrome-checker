@@ -18,8 +18,13 @@
         error: '<path d="M12 5.5v8"/><circle class="dot" cx="12" cy="17.5" r="1.5"/>',
         setup: '<path d="M9.25 9.25a2.75 2.75 0 1 1 3.9 2.5c-.7.33-1.15.95-1.15 1.7v.3"/><circle class="dot" cx="12" cy="17.5" r="1.5"/>',
     };
-    // Same colours as the toolbar badge in background.js.
-    const COLORS = { checking: "#757575", found: "#2e9e5b", missing: "#c62828", wished: "#3f7de0", error: "#e08a00", setup: "#757575" };
+    // [on white / as fill, on the dark surface]; each pair keeps at least 3:1 contrast for the symbol.
+    // The first colour matches the toolbar badge in background.js.
+    const COLORS = {
+        checking: ["#757575", "#9e9e9e"], found: ["#2e9e5b", "#4caf50"], missing: ["#d32f2f", "#ef5350"],
+        wished: ["#3f7de0", "#6b9cf0"], error: ["#d97706", "#ffa726"], setup: ["#757575", "#9e9e9e"],
+    };
+    const LOOKS = ["dark", "light", "filled"];
 
     let track = null;  // { title, artist, album, page }
     let result = null; // answer from background.js
@@ -31,8 +36,12 @@
     root.innerHTML = `<style>
         button { all: initial; position: fixed; z-index: 2147483647; box-sizing: border-box; width: 40px; height: 40px;
             display: flex; align-items: center; justify-content: center; padding: 0; margin: 0;
-            border: 2px solid var(--c); border-radius: 50%; background: #fff; color: var(--c);
-            box-shadow: 0 1px 6px rgba(0,0,0,.35); cursor: pointer; }
+            border: 0; border-radius: 50%; cursor: pointer;
+            box-shadow: 0 3px 5px -1px rgba(0,0,0,.2), 0 6px 10px rgba(0,0,0,.14), 0 1px 18px rgba(0,0,0,.12); }
+        button.light { background: #fff; color: var(--c); border: 2px solid var(--c); box-shadow: 0 1px 6px rgba(0,0,0,.35); }
+        button.dark { background: #303030; color: var(--cd); }
+        button.filled { background: var(--c); color: #fff; }
+        button.filled svg { stroke-width: 3; }
         button[hidden] { display: none; }
         button:focus-visible { outline: 3px solid #3f7de0; outline-offset: 2px; }
         svg { display: block; width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.5;
@@ -43,6 +52,10 @@
         @media (prefers-reduced-motion: reduce) { .spin { animation: none; } }
     </style><button type="button" hidden></button>`;
     const button = root.querySelector("button");
+
+    function setLook(look) {
+        button.className = LOOKS.includes(look) ? look : LOOKS[0];
+    }
 
     const POSITIONS = ["bottom-right", "bottom-left", "top-right", "top-left"];
     function place(position) {
@@ -57,7 +70,8 @@
     function render(state) {
         if (ICONS[state]) {
             button.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[state]}</svg>`;
-            button.style.setProperty("--c", COLORS[state]);
+            button.style.setProperty("--c", COLORS[state][0]);
+            button.style.setProperty("--cd", COLORS[state][1]);
         }
         const label = {
             checking: msg("stateChecking"),
@@ -112,9 +126,10 @@
         if (message.type === "status") sendResponse({ track, result });
     });
 
-    chrome.storage.local.get(["showIndicator", "indicatorPosition"]).then(({ showIndicator: v, indicatorPosition }) => {
+    chrome.storage.local.get(["showIndicator", "indicatorPosition", "indicatorStyle"]).then(({ showIndicator: v, indicatorPosition, indicatorStyle }) => {
         showIndicator = v !== false;
         place(indicatorPosition);
+        setLook(indicatorStyle);
         document.documentElement.append(host);
         render(result?.state || "checking");
         poll();
@@ -122,6 +137,7 @@
     });
     chrome.storage.onChanged.addListener(changes => {
         if (changes.indicatorPosition) place(changes.indicatorPosition.newValue);
+        if (changes.indicatorStyle) setLook(changes.indicatorStyle.newValue);
         if (changes.showIndicator) {
             showIndicator = changes.showIndicator.newValue !== false;
             updateVisibility();

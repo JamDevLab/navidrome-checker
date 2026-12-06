@@ -163,5 +163,17 @@
   },
   "stateOff": {
     "message": "Die Erweiterung ist für diese Seite abgeschaltet (Einstellungen)."
+  },
+  "indicatorStyle": {
+    "message": "Stil"
+  },
+  "styleDark": {
+    "message": "Dunkel (wie Navidrome)"
+  },
+  "styleLight": {
+    "message": "Hell mit farbigem Ring"
+  },
+  "styleFilled": {
+    "message": "Gefüllt in der Statusfarbe"
   }
 }

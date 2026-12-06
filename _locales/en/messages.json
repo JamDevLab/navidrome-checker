@@ -163,5 +163,17 @@
   },
   "stateOff": {
     "message": "The extension is switched off for this site (settings)."
+  },
+  "indicatorStyle": {
+    "message": "Style"
+  },
+  "styleDark": {
+    "message": "Dark (like Navidrome)"
+  },
+  "styleLight": {
+    "message": "Light with coloured ring"
+  },
+  "styleFilled": {
+    "message": "Filled in the status colour"
   }
 }

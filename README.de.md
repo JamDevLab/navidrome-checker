@@ -81,6 +81,7 @@ Für ein Update den Inhalt des Ordners durch die neue `.zip` ersetzen und in `ch
 | Navidrome-Adresse | z. B. `https://music.example.org` oder `http://nas.local:4533` |
 | Anmeldung | API-Key (Navidrome 0.65+) oder Benutzername und Passwort; vom Passwort wird nur ein daraus berechnetes Token gespeichert |
 | Status-Knopf anzeigen | aus = nur das Badge am Symbol in der Werkzeugleiste |
+| Stil | dunkel (wie Navidrome, Standard), hell mit farbigem Ring oder gefüllt in der Statusfarbe |
 | Position des Status-Knopfs | unten rechts (Standard), unten links, oben rechts oder oben links, falls er ein Bedienelement des Players verdeckt |
 | Seiten | Haken bei einer eingebauten Seite entfernen, um die Erweiterung dort abzuschalten |
 | Weitere Seiten | eine pro Zeile, z. B. `player.example.com`; beim Speichern fragt der Browser nach dem Zugriff |

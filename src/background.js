@@ -6,8 +6,8 @@ import { apiUrl, authParams, isDisabled, subsonicBody, searchQueries, cleanArtis
 const SETTINGS = ["serverUrl", "authMode", "apiKey", "user", "token", "salt", "disabledSites"];
 const BADGE = {
     found: ["✓", "#2e9e5b"],
-    missing: ["✗", "#c62828"],
-    error: ["!", "#e08a00"],
+    missing: ["✗", "#d32f2f"],
+    error: ["!", "#d97706"],
     setup: ["?", "#757575"],
 };
 

@@ -98,15 +98,15 @@ try {
             .player{position:absolute;left:0;right:0;bottom:0;height:70px;background:#1e1e1e;border-top:1px solid #333}
             .progress{position:absolute;left:220px;right:220px;top:44px;height:4px;background:#444;border-radius:2px}
             .progress i{display:block;width:40%;height:4px;background:#eee;border-radius:2px}
-            .dot{position:absolute;right:20px;bottom:96px;width:40px;height:40px;border-radius:50%;background:#fff;border:2px solid #2e9e5b;
-                display:flex;align-items:center;justify-content:center;font-size:20px;box-shadow:0 1px 6px rgba(0,0,0,.35)}
+            .dot{position:absolute;right:20px;bottom:96px;width:40px;height:40px;border-radius:50%;background:#303030;
+                display:flex;align-items:center;justify-content:center;box-shadow:0 3px 5px -1px rgba(0,0,0,.2),0 6px 10px rgba(0,0,0,.14),0 1px 18px rgba(0,0,0,.12)}
             .popup{position:absolute;right:18px;top:52px;width:344px;border-radius:10px;box-shadow:0 12px 40px rgba(0,0,0,.5)}
             </style>
             <div class="bar"><div class="url">player.example.com</div><div class="ext"><img src="${img(path.join(ROOT, "icons/icon48.png"))}"><b>✓</b></div></div>
             <div class="cover"></div>
             <div class="meta"><h2>${FOUND.track.title}</h2><p>${FOUND.track.artist} · ${FOUND.track.album}</p></div>
             <div class="player"><div class="progress"><i></i></div></div>
-            <div class="dot">✅</div>
+            <div class="dot"><svg viewBox="0 0 24 24" width="24" height="24" style="fill:none;stroke:#4caf50;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round"><path d="M6.5 12.5 10.5 16.5 17.5 8.5"/></svg></div>
             <img class="popup" src="${img(out("found"))}"></body></html>`;
         const { frameTree } = await chrome.cdp("Page.getFrameTree");
         await chrome.cdp("Page.setDocumentContent", { frameId: frameTree.frame.id, html });

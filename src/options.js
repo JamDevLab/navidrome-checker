@@ -16,7 +16,7 @@ function showAuth() {
 for (const radio of document.querySelectorAll("input[name=auth]")) radio.addEventListener("change", showAuth);
 
 // storage.local, not sync: key and token should not travel through browser sync.
-chrome.storage.local.get(["serverUrl", "authMode", "apiKey", "user", "token", "showIndicator", "indicatorPosition", "customSites", "disabledSites"]).then(s => {
+chrome.storage.local.get(["serverUrl", "authMode", "apiKey", "user", "token", "showIndicator", "indicatorPosition", "indicatorStyle", "customSites", "disabledSites"]).then(s => {
     stored = s;
     $("url").value = s.serverUrl || "";
     // Setups from before API keys existed have a token but no authMode.
@@ -28,6 +28,7 @@ chrome.storage.local.get(["serverUrl", "authMode", "apiKey", "user", "token", "s
     $("password").placeholder = s.token ? msg("passwordUnchanged") : "";
     $("indicator").checked = s.showIndicator !== false;
     $("position").value = s.indicatorPosition || "bottom-right";
+    $("look").value = s.indicatorStyle || "dark";
     $("sites").value = s.customSites || "";
 
     const disabled = new Set(s.disabledSites || []);
@@ -73,7 +74,7 @@ $("form").addEventListener("submit", event => {
     chrome.permissions.request({ origins: [originPattern(base), ...sites] }).then(async granted => {
         const data = {
             serverUrl: base, authMode: mode, apiKey: mode === "apiKey" ? apiKey : "", user,
-            showIndicator: $("indicator").checked, indicatorPosition: $("position").value,
+            showIndicator: $("indicator").checked, indicatorPosition: $("position").value, indicatorStyle: $("look").value,
             customSites: $("sites").value, disabledSites,
         };
         if (mode === "password" && password) {
