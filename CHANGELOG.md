@@ -1,0 +1,18 @@
+# Changelog
+
+**English** · [Deutsch](CHANGELOG.de.md)
+
+All notable changes are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions follow [Semantic Versioning](https://semver.org/).
+
+## [Unreleased]
+
+### Added
+- Shows whether the song playing on a music site is already in your Navidrome library, as a button on the page and as a badge on the toolbar icon (Chrome and Firefox).
+- Matching by cleaned title and artist: ignores case, accents, "feat.", "Remastered", "Official Video" and similar extras.
+- Album check: whether the album of the playing song is in Navidrome and with how many tracks.
+- Link to the album in the Navidrome web interface.
+- Wishlist for missing songs, exportable as CSV.
+- Supported sites: YouTube Music, Spotify, Deezer, Tidal, SoundCloud, Bandcamp, Apple Music, monochrome.tf, plus your own extra sites in the settings.
+- Subsonic token authentication: only a salted token is stored, never the password.
+
+[Unreleased]: https://github.com/JamDevLab/navidrome-checker/commits/main
