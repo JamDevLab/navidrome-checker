@@ -5,7 +5,13 @@
 }
 body { font-family: system-ui, sans-serif; margin: 12px; color: var(--text); background: var(--bg); }
 body.popup { width: 320px; }
-body.options { max-width: 460px; }
+body.options { max-width: 940px; margin: 12px auto; padding: 0 12px; }
+/* Two columns on a normal browser tab, so the whole page fits without scrolling; one column when narrow. */
+body.options form { display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; align-items: start; }
+@media (max-width: 760px) { body.options form { grid-template-columns: 1fr; } }
+.actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 16px; }
+.actions button { margin-top: 0; }
+.pair { display: grid; grid-template-columns: 3fr 2fr; gap: 0 12px; align-items: end; }
 [hidden] { display: none !important; } /* display:flex would otherwise beat the hidden attribute */
 h1 { font-size: 1.1em; }
 header { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }

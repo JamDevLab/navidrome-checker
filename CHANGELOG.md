@@ -6,6 +6,10 @@ All notable changes are documented here. The format follows [Keep a Changelog](h
 
 ## [Unreleased]
 
+### Changed
+
+- The settings page uses two columns on a normal browser tab, so it fits without scrolling.
+
 ## [1.0.0] - 2026-12-06
 
 ### Added

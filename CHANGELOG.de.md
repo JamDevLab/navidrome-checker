@@ -6,6 +6,10 @@ Alle wichtigen Änderungen stehen hier. Das Format folgt [Keep a Changelog](http
 
 ## [Unreleased]
 
+### Geändert
+
+- Die Einstellungsseite nutzt in einem normalen Browser-Tab zwei Spalten und passt so ohne Scrollen auf den Bildschirm.
+
 ## [1.0.0] - 2026-12-06
 
 ### Neu
