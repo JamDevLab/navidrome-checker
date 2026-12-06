@@ -118,7 +118,7 @@ Icons come from `docs/icon.svg`. Screenshots use the real popup and settings pag
 
 ### Releasing
 
-Bump the version in `manifest.json` and `package.json`, update both CHANGELOGs, tag `vX.Y.Z`. The release workflow runs the tests, builds the ZIP, signs the XPI on addons.mozilla.org (unlisted; needs the secrets `AMO_JWT_ISSUER` and `AMO_JWT_SECRET`) and publishes both with checksums.
+Bump the version in `manifest.json` and `package.json`, update both CHANGELOGs, tag `vX.Y.Z`. The release workflow runs the tests and publishes the ZIP with checksums right away. Then `firefox-xpi.yml` builds the Firefox copy of exactly that ZIP, has it signed on addons.mozilla.org (unlisted; needs the secrets `AMO_JWT_ISSUER` and `AMO_JWT_SECRET`) and attaches the XPI. Mozilla's approval can take hours; if the workflow gives up, start it again later by hand (*Actions → Firefox XPI → Run workflow*, with the tag).
 
 ### Project structure
 

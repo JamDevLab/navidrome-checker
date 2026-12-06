@@ -16,7 +16,7 @@ const cache = new Map();
 
 async function api(settings, endpoint, params) {
     const auth = authParams(settings);
-    if (!settings.serverUrl || !auth) throw new Error("not set up");
+    if (!settings.serverUrl || !auth) throw Object.assign(new Error("not set up"), { code: "setup" });
     const res = await fetch(apiUrl(settings.serverUrl, auth, endpoint, params));
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     return subsonicBody(await res.json());
@@ -57,7 +57,7 @@ async function check(track) {
 
 // OpenSubsonic: 42 = login method not supported (API key on Navidrome < 0.65), 44 = invalid API key.
 function errorText(e) {
-    return { 42: chrome.i18n.getMessage("apiKeyUnsupported"), 44: chrome.i18n.getMessage("apiKeyInvalid") }[e.code] || e.message;
+    return { 42: chrome.i18n.getMessage("apiKeyUnsupported"), 44: chrome.i18n.getMessage("apiKeyInvalid"), setup: chrome.i18n.getMessage("stateSetup") }[e.code] || e.message;
 }
 
 function setBadge(tabId, state) {

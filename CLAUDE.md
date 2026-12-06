@@ -11,7 +11,7 @@ npm run screenshots               # docs/screenshots/{en,de}/ with demo data
 npm run social                    # docs/social-preview.png (after screenshots)
 ```
 
-No build step for Chrome: the folder itself is the extension; Firefox gets a patched copy (see below). The release ZIP and the signed XPI are built in `.github/workflows/release.yml`.
+No build step for Chrome: the folder itself is the extension; Firefox gets a patched copy (see below). The release ZIP is built in `.github/workflows/release.yml`; `firefox-xpi.yml` signs the Firefox copy of that ZIP later and attaches the XPI (`tools/amo.mjs` asks Mozilla for the status).
 
 ## Structure
 
