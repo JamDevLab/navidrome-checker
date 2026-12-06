@@ -8,6 +8,7 @@
 <body class="options">
     <h1 data-i18n="optionsTitle"></h1>
     <form id="form">
+        <div class="col">
         <label for="url" data-i18n="serverAddress"></label>
         <input id="url" type="url" placeholder="https://music.example.org" required>
 
@@ -30,15 +31,27 @@
             </div>
         </fieldset>
 
+        <div class="actions">
+            <button type="submit" data-i18n="save"></button>
+            <button type="button" id="test" class="secondary" data-i18n="testConnection"></button>
+        </div>
+        <p id="status" role="status"></p>
+        </div>
+
+        <div class="col">
         <fieldset>
             <legend data-i18n="statusButton"></legend>
             <label class="inline"><input id="indicator" type="checkbox"> <span data-i18n="showIndicator"></span></label>
+            <div class="pair">
+            <div>
             <label for="look" data-i18n="indicatorStyle"></label>
             <select id="look">
                 <option value="dark" data-i18n="styleDark"></option>
                 <option value="light" data-i18n="styleLight"></option>
                 <option value="filled" data-i18n="styleFilled"></option>
             </select>
+            </div>
+            <div>
             <label for="position" data-i18n="indicatorPosition"></label>
             <select id="position">
                 <option value="bottom-right" data-i18n="posBottomRight"></option>
@@ -46,6 +59,8 @@
                 <option value="top-right" data-i18n="posTopRight"></option>
                 <option value="top-left" data-i18n="posTopLeft"></option>
             </select>
+            </div>
+            </div>
         </fieldset>
 
         <fieldset>
@@ -54,13 +69,10 @@
             <div id="site-list" class="checklist"></div>
             <label for="sites" data-i18n="extraSites"></label>
             <p class="muted" id="sites-help" data-i18n="extraSitesHelp"></p>
-            <textarea id="sites" rows="4" spellcheck="false" aria-describedby="sites-help" placeholder="player.example.com"></textarea>
+            <textarea id="sites" rows="3" spellcheck="false" aria-describedby="sites-help" placeholder="player.example.com"></textarea>
         </fieldset>
-
-        <button type="submit" data-i18n="save"></button>
-        <button type="button" id="test" class="secondary" data-i18n="testConnection"></button>
+        </div>
     </form>
-    <p id="status" role="status"></p>
     <footer class="muted" id="about"></footer>
     <script type="module" src="options.js"></script>
 </body>

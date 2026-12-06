@@ -82,7 +82,7 @@ For an update, replace the folder's contents with the new `.zip` and click the r
 | Login | API key (Navidrome 0.65+) or username and password; of the password only a derived token is stored |
 | Show the status button | off = only the badge on the toolbar icon |
 | Style | dark (like Navidrome, default), light with a coloured ring, or filled in the status colour |
-| Position of the status button | bottom right (default), bottom left, top right or top left, in case it covers a control of the player |
+| Position (status button) | bottom right (default), bottom left, top right or top left, in case it covers a control of the player |
 | Sites | untick a built-in site to switch the extension off there |
 | Extra sites | one per line, e.g. `player.example.com`; the browser asks for access when you save |
 

@@ -30,7 +30,7 @@
     "message": "Show the status button on music sites"
   },
   "indicatorPosition": {
-    "message": "Position of the status button"
+    "message": "Position"
   },
   "posBottomRight": {
     "message": "Bottom right"

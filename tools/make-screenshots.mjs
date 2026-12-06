@@ -81,7 +81,7 @@ try {
             await chrome.eval(`document.getElementById("wishlist").open = true`);
             await shoot("missing", 344);
         });
-        await page(FOUND, "/src/options.html", () => shoot("settings", 480));
+        await page(FOUND, "/src/options.html", () => shoot("settings", 960));
 
         // Overview: a made-up player page with the status button and the opened popup, as in real use.
         const img = file => `data:image/png;base64,${fs.readFileSync(file).toString("base64")}`;
