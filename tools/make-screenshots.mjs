@@ -19,19 +19,19 @@ const server = http.createServer((req, res) => {
 await new Promise(r => server.listen(0, "127.0.0.1", r));
 const base = `http://127.0.0.1:${server.address().port}`;
 
-// Demo data only: made-up artists and songs, never a real library.
+// Demo data only: obviously made-up placeholder names, no real artists or songs.
 const FOUND = {
-    track: { title: "Northern Lights (Remastered 2019)", artist: "The Lantern Club", album: "Night Drive", page: "" },
-    result: { state: "found", song: { title: "Northern Lights", artist: "Lantern Club" }, album: { name: "Night Drive", songCount: 11 }, link: "https://music.example.org/app/#/album/1/show" },
+    track: { title: "Example Song (Remastered 2019)", artist: "The Sample Rates", album: "Demo Tapes", page: "" },
+    result: { state: "found", song: { title: "Example Song", artist: "Sample Rates" }, album: { name: "Demo Tapes", songCount: 11 }, link: "https://music.example.org/app/#/album/1/show" },
 };
 const MISSING = {
-    track: { title: "Slow Tide", artist: "Harbor Lights", album: "Coastline", page: "" },
+    track: { title: "Placeholder Blues", artist: "Lorem Ipsum Trio", album: "Test Pressing", page: "" },
     result: { state: "missing", song: null, album: null, link: null },
 };
 const WISHLIST = [
-    { artist: "Harbor Lights", title: "Slow Tide", album: "Coastline" },
-    { artist: "Mira Vale", title: "Glass Garden", album: "" },
-    { artist: "Ostwind", title: "Fernweh", album: "Fernweh" },
+    { artist: "Lorem Ipsum Trio", title: "Placeholder Blues", album: "Test Pressing" },
+    { artist: "Ada Mock-up", title: "Fixture No. 2", album: "" },
+    { artist: "Null & Void", title: "Undefined", album: "Edge Cases" },
 ];
 
 // Runs in the page before any script: fake chrome.* API.

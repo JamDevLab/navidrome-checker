@@ -34,7 +34,7 @@ No build step: the folder itself is the extension. The release ZIP and the signe
 
 - Matching: search `search3` with the cleaned title only, then compare title and artist client-side (`findSong`). Add a test for every new cleanup rule.
 - Navidrome album page: `<base>/app/#/album/<id>/show`.
-- No Navidrome logo and no real artist names in screenshots: the icon is a record player, demo data is made up.
+- No Navidrome logo and no real artist names in screenshots: the icon is a record player, demo data uses obvious placeholder names (no real artists or songs).
 
 ## Exceptions to the playbook
 
