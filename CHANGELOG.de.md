@@ -6,7 +6,9 @@ Alle wichtigen Änderungen stehen hier. Das Format folgt [Keep a Changelog](http
 
 ## [Unreleased]
 
-### Hinzugefügt
+## [1.0.0] - 2026-12-06
+
+### Neu
 - Zeigt, ob der Song, der auf einer Musikseite läuft, schon in deiner Navidrome-Bibliothek ist, als Knopf auf der Seite und als Badge am Symbol in der Werkzeugleiste (Chrome und Firefox).
 - Abgleich über bereinigten Titel und Artist: ignoriert Groß-/Kleinschreibung, Akzente, „feat.“, „Remastered“, „Official Video“ und ähnliche Zusätze.
 - Der Status-Knopf lässt sich in jede Ecke der Seite setzen und gibt es in drei Stilen: dunkel (wie Navidrome), hell oder gefüllt (Einstellungen).
@@ -17,4 +19,5 @@ Alle wichtigen Änderungen stehen hier. Das Format folgt [Keep a Changelog](http
 - Anmeldung mit OpenSubsonic-API-Key (Navidrome 0.65 oder neuer) oder mit Benutzername und Passwort (Subsonic-Token-Anmeldung: gespeichert wird nur ein gesalzenes Token, nie das Passwort).
 - Jede eingebaute Seite lässt sich in den Einstellungen abschalten.
 
-[Unreleased]: https://github.com/JamDevLab/navidrome-checker/commits/main
+[Unreleased]: https://github.com/JamDevLab/navidrome-checker/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/JamDevLab/navidrome-checker/releases/tag/v1.0.0

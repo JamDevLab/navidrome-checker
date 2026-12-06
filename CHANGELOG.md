@@ -6,6 +6,8 @@ All notable changes are documented here. The format follows [Keep a Changelog](h
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-06
+
 ### Added
 - Shows whether the song playing on a music site is already in your Navidrome library, as a button on the page and as a badge on the toolbar icon (Chrome and Firefox).
 - Matching by cleaned title and artist: ignores case, accents, "feat.", "Remastered", "Official Video" and similar extras.
@@ -17,4 +19,5 @@ All notable changes are documented here. The format follows [Keep a Changelog](h
 - Login with an OpenSubsonic API key (Navidrome 0.65 or newer) or with username and password (Subsonic token authentication: only a salted token is stored, never the password).
 - Each built-in site can be switched off in the settings.
 
-[Unreleased]: https://github.com/JamDevLab/navidrome-checker/commits/main
+[Unreleased]: https://github.com/JamDevLab/navidrome-checker/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/JamDevLab/navidrome-checker/releases/tag/v1.0.0
