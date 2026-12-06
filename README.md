@@ -98,7 +98,7 @@ Requirements: Node.js 20 or newer (tests and scripts only, no npm packages), Goo
 npm test
 ```
 
-Load the folder itself as an unpacked extension (Chrome: *Load unpacked*, Firefox: `about:debugging` → *Load Temporary Add-on* → `manifest.json`); there is no build step.
+Chrome: load the folder itself as an unpacked extension (*Load unpacked*), there is no build step. Firefox has no extension service workers and needs a slightly different manifest: run `npm run firefox`, then `about:debugging` → *Load Temporary Add-on* → `.tools/firefox/manifest.json`.
 
 ### Screenshots and graphics
 

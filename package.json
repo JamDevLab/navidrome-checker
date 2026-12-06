@@ -6,6 +6,7 @@
   "license": "AGPL-3.0-or-later",
   "scripts": {
     "test": "node --test",
+    "firefox": "node tools/build-firefox.mjs",
     "icons": "node tools/make-icons.mjs",
     "screenshots": "node tools/make-screenshots.mjs",
     "social": "node tools/make-social.mjs"

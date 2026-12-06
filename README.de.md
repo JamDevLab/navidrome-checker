@@ -98,7 +98,7 @@ Voraussetzungen: Node.js 20 oder neuer (nur für Tests und Skripte, keine npm-Pa
 npm test
 ```
 
-Den Ordner selbst als entpackte Erweiterung laden (Chrome: *Entpackte Erweiterung laden*, Firefox: `about:debugging` → *Temporäres Add-on laden* → `manifest.json`); es gibt keinen Build-Schritt.
+Chrome: den Ordner selbst als entpackte Erweiterung laden (*Entpackte Erweiterung laden*), es gibt keinen Build-Schritt. Firefox kennt keine Service Worker für Erweiterungen und braucht ein leicht anderes Manifest: `npm run firefox` ausführen, dann `about:debugging` → *Temporäres Add-on laden* → `.tools/firefox/manifest.json`.
 
 ### Screenshots und Grafiken
 

@@ -1,5 +1,5 @@
 # Publishes a release for a version tag (vX.Y.Z):
-# - navidrome-checker-X.Y.Z.zip: the extension, for Chrome ("Load unpacked" after unzipping)
+# - navidrome-checker-X.Y.Z.zip: the extension for Chrome, Edge and Brave ("Load unpacked" after unzipping)
 #   and for uploading to addons.mozilla.org or the Chrome Web Store
 # - navidrome-checker-X.Y.Z.xpi: signed by Mozilla (unlisted), installs permanently in Firefox
 # Needs the secrets AMO_JWT_ISSUER and AMO_JWT_SECRET (addons.mozilla.org > Developer Hub > Manage API Keys).
@@ -40,7 +40,8 @@ jobs:
           name="navidrome-checker-${GITHUB_REF_NAME#v}"
           echo "NAME=$name" >> "$GITHUB_ENV"
           zip -r -X "$name.zip" manifest.json _locales icons src LICENSE
-          mkdir -p .tools/ext && unzip -q "$name.zip" -d .tools/ext
+          # Firefox needs background.scripts instead of the service worker.
+          node tools/build-firefox.mjs .tools/ext
       - name: Sign for Firefox (unlisted on addons.mozilla.org)
         env:
           WEB_EXT_API_KEY: ${{ secrets.AMO_JWT_ISSUER }}

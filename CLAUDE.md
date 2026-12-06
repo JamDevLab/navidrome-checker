@@ -11,7 +11,7 @@ npm run screenshots               # docs/screenshots/{en,de}/ with demo data
 npm run social                    # docs/social-preview.png (after screenshots)
 ```
 
-No build step: the folder itself is the extension. The release ZIP and the signed XPI are built in `.github/workflows/release.yml`.
+No build step for Chrome: the folder itself is the extension; Firefox gets a patched copy (see below). The release ZIP and the signed XPI are built in `.github/workflows/release.yml`.
 
 ## Structure
 
@@ -28,7 +28,7 @@ No build step: the folder itself is the extension. The release ZIP and the signe
 - Storage keys in `chrome.storage.local` (`serverUrl`, `user`, `token`, `salt`, `showIndicator`, `customSites`, `wishlist`): renaming loses users' settings.
 - The password is never stored, only `token` = md5(password + salt) and `salt`; never send `p=`. Token stays in `storage.local`, never `storage.sync`.
 - Version must match in `manifest.json` and `package.json` (a test checks it); AMO rejects a version it has already signed.
-- `background` lists both `service_worker` (Chrome) and `scripts` (Firefox).
+- `manifest.json` is the Chrome manifest (`background.service_worker` only; Chrome warns about `background.scripts`). `tools/build-firefox.mjs` (`npm run firefox`) writes the Firefox copy to `.tools/firefox/` with `background.scripts`; CI lints and the release signs that copy.
 
 ## Domain rules
 

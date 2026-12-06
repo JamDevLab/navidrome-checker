@@ -132,3 +132,10 @@ test("manifest and package.json have the same version", () => {
 test("English and German texts have the same keys", () => {
     assert.deepEqual(Object.keys(json("../_locales/de/messages.json")).sort(), Object.keys(json("../_locales/en/messages.json")).sort());
 });
+
+test("Firefox build swaps the service worker for background.scripts", async () => {
+    const { firefoxManifest } = await import("../tools/build-firefox.mjs");
+    const manifest = json("../manifest.json");
+    assert.deepEqual(firefoxManifest(manifest).background, { type: "module", scripts: ["src/background.js"] });
+    assert.equal(manifest.background.scripts, undefined); // Chrome warns about this MV2 key
+});
