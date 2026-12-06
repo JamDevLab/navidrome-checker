@@ -15,8 +15,8 @@ header h1 { flex: 1; margin: 0; }
 label { display: block; margin-top: 10px; }
 label.inline { display: flex; gap: 6px; align-items: center; }
 label.inline input { width: auto; }
-input, textarea, button { font: inherit; }
-input, textarea { width: 100%; box-sizing: border-box; padding: 6px; }
+input, textarea, select, button { font: inherit; }
+input, textarea, select { width: 100%; box-sizing: border-box; padding: 6px; }
 textarea { font-family: monospace; }
 button { display: block; width: 100%; margin-top: 8px; padding: 8px; border: 0; border-radius: 4px; background: var(--accent); color: #fff; cursor: pointer; }
 button.secondary { background: #ddd; color: #222; }

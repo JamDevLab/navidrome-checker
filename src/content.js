@@ -17,13 +17,19 @@
     const host = document.createElement("div");
     const root = host.attachShadow({ mode: "closed" });
     root.innerHTML = `<style>
-        button { position: fixed; bottom: 20px; right: 20px; z-index: 2147483647; width: 40px; height: 40px;
+        button { position: fixed; z-index: 2147483647; width: 40px; height: 40px;
             display: flex; align-items: center; justify-content: center; padding: 0; font-size: 20px;
             border: 2px solid #3f7de0; border-radius: 50%; background: #fff; box-shadow: 0 1px 6px rgba(0,0,0,.35); cursor: pointer; }
         button:focus-visible { outline: 3px solid #3f7de0; outline-offset: 2px; }
         button.found { border-color: #2e9e5b; } button.missing { border-color: #c62828; }
     </style><button type="button" hidden></button>`;
     const button = root.querySelector("button");
+
+    const POSITIONS = ["bottom-right", "bottom-left", "top-right", "top-left"];
+    function place(position) {
+        const [vertical, horizontal] = (POSITIONS.includes(position) ? position : POSITIONS[0]).split("-");
+        Object.assign(button.style, { top: "", bottom: "", left: "", right: "", [vertical]: "20px", [horizontal]: "20px" });
+    }
 
     function render(state) {
         button.className = state;
@@ -81,14 +87,16 @@
         if (message.type === "status") sendResponse({ track, result });
     });
 
-    chrome.storage.local.get("showIndicator").then(({ showIndicator: v }) => {
+    chrome.storage.local.get(["showIndicator", "indicatorPosition"]).then(({ showIndicator: v, indicatorPosition }) => {
         showIndicator = v !== false;
+        place(indicatorPosition);
         document.documentElement.append(host);
         render(result?.state || "checking");
         poll();
         setInterval(poll, 2000);
     });
     chrome.storage.onChanged.addListener(changes => {
+        if (changes.indicatorPosition) place(changes.indicatorPosition.newValue);
         if (changes.showIndicator) {
             showIndicator = changes.showIndicator.newValue !== false;
             button.hidden = !showIndicator || !track;

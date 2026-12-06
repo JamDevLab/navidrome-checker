@@ -78,6 +78,7 @@ Für ein Update den Inhalt des Ordners durch die neue `.zip` ersetzen und in `ch
 | Navidrome-Adresse | z. B. `https://music.example.org` oder `http://nas.local:4533` |
 | Benutzername, Passwort | deine Navidrome-Anmeldung; gespeichert wird nur ein daraus berechnetes Token |
 | Status-Knopf anzeigen | aus = nur das Badge am Symbol in der Werkzeugleiste |
+| Position des Status-Knopfs | unten rechts (Standard), unten links, oben rechts oder oben links, falls er ein Bedienelement des Players verdeckt |
 | Weitere Seiten | eine pro Zeile, z. B. `player.example.com`; beim Speichern fragt der Browser nach dem Zugriff |
 
 Weitere Seiten funktionieren, wenn ihr Player den Song über die [Media-Session-API](https://developer.mozilla.org/de/docs/Web/API/Media_Session_API) an den Browser meldet. Das machen die meisten Web-Player, weil damit die Mediensteuerung des Betriebssystems gefüllt wird.

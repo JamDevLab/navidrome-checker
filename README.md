@@ -78,6 +78,7 @@ For an update, replace the folder's contents with the new `.zip` and click the r
 | Navidrome address | e.g. `https://music.example.org` or `http://nas.local:4533` |
 | Username, password | your Navidrome login; only a token derived from it is stored |
 | Show the status button | off = only the badge on the toolbar icon |
+| Position of the status button | bottom right (default), bottom left, top right or top left, in case it covers a control of the player |
 | Extra sites | one per line, e.g. `player.example.com`; the browser asks for access when you save |
 
 Extra sites work if their player reports the song to the browser through the [Media Session API](https://developer.mozilla.org/docs/Web/API/Media_Session_API). Most web players do this, because it fills the media controls of the operating system.

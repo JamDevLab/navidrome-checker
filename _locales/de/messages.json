@@ -29,6 +29,21 @@
   "showIndicator": {
     "message": "Status-Knopf auf Musikseiten anzeigen"
   },
+  "indicatorPosition": {
+    "message": "Position des Status-Knopfs"
+  },
+  "posBottomRight": {
+    "message": "Unten rechts"
+  },
+  "posBottomLeft": {
+    "message": "Unten links"
+  },
+  "posTopRight": {
+    "message": "Oben rechts"
+  },
+  "posTopLeft": {
+    "message": "Oben links"
+  },
   "extraSites": {
     "message": "Weitere Seiten"
   },

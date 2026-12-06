@@ -9,6 +9,7 @@ Alle wichtigen Änderungen stehen hier. Das Format folgt [Keep a Changelog](http
 ### Hinzugefügt
 - Zeigt, ob der Song, der auf einer Musikseite läuft, schon in deiner Navidrome-Bibliothek ist, als Knopf auf der Seite und als Badge am Symbol in der Werkzeugleiste (Chrome und Firefox).
 - Abgleich über bereinigten Titel und Artist: ignoriert Groß-/Kleinschreibung, Akzente, „feat.“, „Remastered“, „Official Video“ und ähnliche Zusätze.
+- Der Status-Knopf lässt sich in jede Ecke der Seite setzen (Einstellung).
 - Album-Check: ob das Album des laufenden Songs in Navidrome ist und mit wie vielen Titeln.
 - Link zum Album in der Navidrome-Weboberfläche.
 - Wunschliste für fehlende Songs, als CSV exportierbar.

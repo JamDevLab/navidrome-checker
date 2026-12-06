@@ -9,6 +9,7 @@ All notable changes are documented here. The format follows [Keep a Changelog](h
 ### Added
 - Shows whether the song playing on a music site is already in your Navidrome library, as a button on the page and as a badge on the toolbar icon (Chrome and Firefox).
 - Matching by cleaned title and artist: ignores case, accents, "feat.", "Remastered", "Official Video" and similar extras.
+- The status button can sit in any corner of the page (setting).
 - Album check: whether the album of the playing song is in Navidrome and with how many tracks.
 - Link to the album in the Navidrome web interface.
 - Wishlist for missing songs, exportable as CSV.

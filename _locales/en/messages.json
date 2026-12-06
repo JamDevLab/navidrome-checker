@@ -29,6 +29,21 @@
   "showIndicator": {
     "message": "Show the status button on music sites"
   },
+  "indicatorPosition": {
+    "message": "Position of the status button"
+  },
+  "posBottomRight": {
+    "message": "Bottom right"
+  },
+  "posBottomLeft": {
+    "message": "Bottom left"
+  },
+  "posTopRight": {
+    "message": "Top right"
+  },
+  "posTopLeft": {
+    "message": "Top left"
+  },
   "extraSites": {
     "message": "Extra sites"
   },
