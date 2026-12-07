@@ -1,6 +1,6 @@
 # Navidrome Checker
 
-Browser extension (Chrome and Firefox, Manifest V3) that shows whether the song playing on a music site is already in the user's Navidrome library (Subsonic API). Profile: browser-extension (JamDevLab playbook, `~/workspace/01-opensource-playbook/profiles/browser-extension.md`); sister projects `../Mealie-Scraper/mealie-recipe-importer` and `../mealie-bulk-editor`.
+Browser extension (Chrome and Firefox, Manifest V3) that shows whether the song playing on a music site is already in the user's Navidrome library (Subsonic API). Sister projects: `../Mealie-Scraper/mealie-recipe-importer` and `../mealie-bulk-editor`.
 
 ## Commands
 
@@ -36,6 +36,3 @@ No build step for Chrome: the folder itself is the extension; Firefox gets a pat
 - Navidrome album page: `<base>/app/#/album/<id>/show`.
 - No Navidrome logo and no real artist names in screenshots: the icon is a record player, demo data uses obvious placeholder names (no real artists or songs).
 
-## Exceptions to the playbook
-
-None beyond the browser-extension profile. Tests live in `test/` (as in the sister projects), not `tests/`.
