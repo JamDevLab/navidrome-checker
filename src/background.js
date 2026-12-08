@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: Apache-2.0
 // Talks to the Subsonic API (the extension origin is not bound by the music site's CORS rules),
 // sets the toolbar badge per tab and registers the content script on the user's extra sites.
 import { apiUrl, authParams, isDisabled, subsonicBody, searchQueries, cleanArtist, findSong, findAlbum, albumLink, parseSites, addWish } from "./core.js";

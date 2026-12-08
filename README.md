@@ -9,7 +9,7 @@
 **English** · [Deutsch](README.de.md)
 
 [![Release](https://img.shields.io/github/v/release/JamDevLab/navidrome-checker)](https://github.com/JamDevLab/navidrome-checker/releases/latest)
-[![License: AGPL-3.0](https://img.shields.io/badge/License-AGPL--3.0-blue)](LICENSE)
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue)](LICENSE)
 [![CI](https://github.com/JamDevLab/navidrome-checker/actions/workflows/ci.yml/badge.svg)](https://github.com/JamDevLab/navidrome-checker/actions/workflows/ci.yml)
 
 </div>
@@ -139,7 +139,7 @@ This project was developed with the help of AI tools (Claude by Anthropic). The 
 
 ## License
 
-Navidrome Checker is licensed under the [GNU Affero General Public License v3.0](LICENSE) or later (AGPL-3.0-or-later). Copyright (C) 2026 JamDevLab.
+Navidrome Checker is licensed under the [Apache License 2.0](LICENSE) (Apache-2.0). Copyright (C) 2026 JamDevLab.
 
 ### Trademarks
 

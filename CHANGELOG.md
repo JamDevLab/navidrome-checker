@@ -9,6 +9,7 @@ All notable changes are documented here. The format follows [Keep a Changelog](h
 ### Changed
 
 - The settings page uses two columns on a normal browser tab, so it fits without scrolling.
+- The license is now Apache-2.0 (previously AGPL-3.0-or-later). The contributor license agreement (CLA) is dropped. Earlier releases stay under their license.
 
 ## [1.0.0] - 2026-12-06
 

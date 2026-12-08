@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: Apache-2.0
 // Reads the playing track from the Media Session API (set by most web players) and shows the result.
 // Content scripts cannot import modules, so all matching happens in background.js.
 (() => {

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: Apache-2.0
 // Pure logic: no browser APIs, so it runs in the background script, the UI pages and `node --test`.
 
 export const API_VERSION = "1.16.1";
