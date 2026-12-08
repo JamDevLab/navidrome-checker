@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: Apache-2.0
 import { serverBase, originPattern, parseSites, makeToken, patternHost } from "./core.js";
 import { msg } from "./i18n.js";
 
@@ -92,7 +92,7 @@ $("form").addEventListener("submit", event => {
 // About line: version from the manifest, licence, copyright and a link to the source code.
 {
     const source = Object.assign(document.createElement("a"), { href: "https://github.com/JamDevLab/navidrome-checker", textContent: msg("sourceCode"), target: "_blank", rel: "noopener" });
-    $("about").append(`${msg("extName")} ${chrome.runtime.getManifest().version} · AGPL-3.0-or-later · Copyright (C) 2026 JamDevLab · `, source);
+    $("about").append(`${msg("extName")} ${chrome.runtime.getManifest().version} · Apache-2.0 · Copyright (C) 2026 JamDevLab · `, source);
 }
 
 $("test").addEventListener("click", async () => {

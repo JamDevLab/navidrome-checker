@@ -9,6 +9,7 @@ Alle wichtigen Änderungen stehen hier. Das Format folgt [Keep a Changelog](http
 ### Geändert
 
 - Die Einstellungsseite nutzt in einem normalen Browser-Tab zwei Spalten und passt so ohne Scrollen auf den Bildschirm.
+- Die Lizenz ist jetzt Apache-2.0 (vorher AGPL-3.0-or-later). Die Beitragsvereinbarung (CLA) entfällt. Frühere Releases bleiben unter ihrer Lizenz.
 
 ## [1.0.0] - 2026-12-06
 

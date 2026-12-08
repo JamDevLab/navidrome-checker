@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: Apache-2.0
 // Texts come from _locales/<lang>/messages.json; the browser picks the language.
 export const msg = (key, substitutions) => chrome.i18n.getMessage(key, substitutions);
 

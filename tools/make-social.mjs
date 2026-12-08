@@ -14,7 +14,7 @@ const CONFIG = {
   name: 'Navidrome Checker',
   tag: 'Already in your library?',                       // same text as in the README header
   sub: ['Checks the song playing on Spotify,', 'YouTube Music & co. against Navidrome'],
-  foot: ['AGPL-3.0', 'Chrome', 'Firefox'],  // shown after "Open source ·"
+  foot: ['Apache-2.0', 'Chrome', 'Firefox'],  // shown after "Open source ·"
   icon: 'docs/icon.svg',
   colors: { bg: '#0e1320', glow: '#1b2a4a', text: '#e8edf7', accent: '#3f7de0', muted: '#93a0b8', frame: '#2f3b55' },
   // phones: 1-3 phone screenshots, centre first | watches: 1-3 round watch screenshots, centre first
