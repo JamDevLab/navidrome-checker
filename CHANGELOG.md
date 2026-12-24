@@ -6,6 +6,13 @@ All notable changes are documented here. The format follows [Keep a Changelog](h
 
 ## [Unreleased]
 
+### Fixed
+
+- Firefox: a server address with a port, such as `http://nas.local:4533`, could not be saved.
+- A server that does not answer shows an error after 15 seconds.
+- The toolbar badge no longer shows the result of the previous song when songs change quickly.
+- Wishlist CSV: song titles that start with `=`, `+`, `-` or `@` are no longer read as formulas by spreadsheets.
+
 ### Changed
 
 - The settings page uses two columns on a normal browser tab, so it fits without scrolling.

@@ -6,6 +6,13 @@ Alle wichtigen Änderungen stehen hier. Das Format folgt [Keep a Changelog](http
 
 ## [Unreleased]
 
+### Behoben
+
+- Firefox: Eine Serveradresse mit Port, etwa `http://nas.local:4533`, ließ sich nicht speichern.
+- Antwortet der Server nicht, erscheint nach 15 Sekunden ein Fehler.
+- Das Symbol in der Leiste zeigt bei schnellen Songwechseln nicht mehr das Ergebnis des vorigen Songs.
+- Wunschliste als CSV: Songtitel, die mit `=`, `+`, `-` oder `@` beginnen, liest die Tabellenkalkulation nicht mehr als Formel.
+
 ### Geändert
 
 - Die Einstellungsseite nutzt in einem normalen Browser-Tab zwei Spalten und passt so ohne Scrollen auf den Bildschirm.
