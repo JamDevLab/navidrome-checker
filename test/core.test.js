@@ -28,7 +28,7 @@ test("serverBase trims slashes and rejects other schemes", () => {
     assert.equal(serverBase("http://nas.local:4533/navidrome//"), "http://nas.local:4533/navidrome");
     assert.throws(() => serverBase("ftp://x.org"));
     assert.throws(() => serverBase("not a url"));
-    assert.equal(originPattern("http://nas.local:4533/navidrome"), "http://nas.local:4533/*");
+    assert.equal(originPattern("http://nas.local:4533/navidrome"), "http://nas.local/*");
 });
 
 test("apiUrl uses token auth and never a password", () => {
@@ -149,6 +149,11 @@ test("addWish skips duplicates", () => {
 test("toCsv escapes quotes, commas and line breaks", () => {
     const csv = toCsv([{ artist: 'A "B", C', title: "Line\nbreak", album: "", page: "", added: "2026-12-06" }]);
     assert.equal(csv, 'artist,title,album,page,added\r\n"A ""B"", C","Line\nbreak",,,2026-12-06\r\n');
+});
+
+test("toCsv keeps spreadsheets from running a title as a formula", () => {
+    const csv = toCsv([{ artist: "+44", title: '=HYPERLINK("x")', album: "a-b", page: "", added: "" }]);
+    assert.equal(csv.split("\r\n")[1], `'+44,"'=HYPERLINK(""x"")",a-b,,`);
 });
 
 test("manifest and package.json have the same version", () => {

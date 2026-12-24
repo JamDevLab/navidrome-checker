@@ -17,7 +17,7 @@ const cache = new Map();
 async function api(settings, endpoint, params) {
     const auth = authParams(settings);
     if (!settings.serverUrl || !auth) throw Object.assign(new Error("not set up"), { code: "setup" });
-    const res = await fetch(apiUrl(settings.serverUrl, auth, endpoint, params));
+    const res = await fetch(apiUrl(settings.serverUrl, auth, endpoint, params), { signal: AbortSignal.timeout(15000) });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     return subsonicBody(await res.json());
 }
@@ -67,11 +67,16 @@ function setBadge(tabId, state) {
     chrome.action.setBadgeBackgroundColor({ tabId, color });
 }
 
+// The newest message per tab; the answer for an earlier song must not overwrite its badge.
+const newest = new Map();
+chrome.tabs.onRemoved.addListener(tabId => newest.delete(tabId));
+
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     const tabId = sender.tab?.id;
+    if (message.type === "check" || message.type === "clear") newest.set(tabId, message);
     if (message.type === "check") {
         check(message.track).then(result => {
-            setBadge(tabId, result.state);
+            if (newest.get(tabId) === message) setBadge(tabId, result.state);
             sendResponse(result);
         });
         return true; // keeps the channel open for the async answer
@@ -103,7 +108,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
 
 // The content script for the user's extra sites is registered at runtime, only for sites the user allowed.
 const CUSTOM_ID = "custom-sites";
-async function syncCustomSites() {
+async function registerCustomSites() {
     const { customSites } = await chrome.storage.local.get("customSites");
     let patterns = [];
     try {
@@ -122,6 +127,12 @@ async function syncCustomSites() {
     } catch (e) {
         console.warn("Could not register extra sites:", e);
     }
+}
+
+// One run after the other: saving the settings fires several events at once, and two runs would register the same id twice.
+let syncing = Promise.resolve();
+function syncCustomSites() {
+    syncing = syncing.then(registerCustomSites).catch(e => console.warn("Could not register extra sites:", e));
 }
 
 chrome.runtime.onInstalled.addListener(syncCustomSites);
