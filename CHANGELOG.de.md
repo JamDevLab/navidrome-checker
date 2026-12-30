@@ -6,6 +6,8 @@ Alle wichtigen Änderungen stehen hier. Das Format folgt [Keep a Changelog](http
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-30
+
 ### Behoben
 
 - Firefox: Eine Serveradresse mit Port, etwa `http://nas.local:4533`, ließ sich nicht speichern.
@@ -31,5 +33,6 @@ Alle wichtigen Änderungen stehen hier. Das Format folgt [Keep a Changelog](http
 - Anmeldung mit OpenSubsonic-API-Key (Navidrome 0.65 oder neuer) oder mit Benutzername und Passwort (Subsonic-Token-Anmeldung: gespeichert wird nur ein gesalzenes Token, nie das Passwort).
 - Jede eingebaute Seite lässt sich in den Einstellungen abschalten.
 
-[Unreleased]: https://github.com/JamDevLab/navidrome-checker/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/JamDevLab/navidrome-checker/compare/v1.0.1...HEAD
+[1.0.1]: https://github.com/JamDevLab/navidrome-checker/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/JamDevLab/navidrome-checker/releases/tag/v1.0.0
