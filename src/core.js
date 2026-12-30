@@ -13,9 +13,10 @@ export function serverBase(url) {
     return u.origin + u.pathname.replace(/\/+$/, "");
 }
 
-// Match pattern for permissions.request, e.g. "https://music.example.org/*".
+// Match pattern for permissions.request, e.g. "https://music.example.org/*". No port: Firefox rejects ports.
 export function originPattern(url) {
-    return new URL(url).origin + "/*";
+    const { protocol, hostname } = new URL(url);
+    return `${protocol}//${hostname}/*`;
 }
 
 // Subsonic token auth: t = md5(password + salt). Only token and salt are stored, never the password.
@@ -164,8 +165,12 @@ export function addWish(list, { title, artist, album, page }) {
 }
 
 // RFC 4180: quote fields with commas, quotes or line breaks; double the quotes.
+// A leading "'" keeps spreadsheets from running a song title like "=1+1" as a formula.
 export function toCsv(list) {
-    const field = v => (/[",\r\n]/.test(v ?? "") ? `"${String(v).replace(/"/g, '""')}"` : String(v ?? ""));
+    const field = v => {
+        const text = String(v ?? "").replace(/^[=+\-@\t\r]/, "'$&");
+        return /[",\r\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
+    };
     const cols = ["artist", "title", "album", "page", "added"];
     return [cols.join(","), ...list.map(w => cols.map(c => field(w[c])).join(","))].join("\r\n") + "\r\n";
 }

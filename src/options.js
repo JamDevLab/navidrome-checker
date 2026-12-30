@@ -86,6 +86,8 @@ $("form").addEventListener("submit", event => {
         $("password").value = "";
         if (stored.token) $("password").placeholder = msg("passwordUnchanged");
         statusEl.textContent = granted ? `✅ ${msg("saved")}` : `⚠️ ${msg("savedNoPermission")}`;
+    }).catch(e => {
+        statusEl.textContent = `❌ ${e.message}`;
     });
 });
 
